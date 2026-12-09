@@ -92,7 +92,11 @@ def load_queue():
 def prompts():
     template = Path("spp_mvp/prompts/first_person_reflection.md").read_text(encoding="utf-8")
     rules = (SPP_DATA / GUIDELINES).read_text(encoding="utf-8")
-    paths = {"en": ROOT / "constitutions/en.md", "fr": ROOT / "constitutions/llm.md"}
+    paths = {
+        "en": ROOT / "constitutions/en.md",
+        "fr": ROOT / "constitutions/llm.md",
+        "tr": ROOT / "constitutions/tr.md",
+    }
     built = {
         language: generation_prompt(
             template, charter_body(path.read_text(encoding="utf-8")), rules, language

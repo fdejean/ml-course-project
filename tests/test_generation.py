@@ -5,6 +5,16 @@ from types import SimpleNamespace
 from spp_mvp import data
 
 
+def test_generation_prompt_names_turkish():
+    prompt = data.generation_prompt(
+        "Write in {language}: {charter} {writing_guidelines}",
+        "charter",
+        "guidelines",
+        "tr",
+    )
+    assert prompt == "Write in Turkish: charter guidelines"
+
+
 def test_generate_first_person_for_both_languages_and_resume(tmp_path, monkeypatch):
     rows = [
         {

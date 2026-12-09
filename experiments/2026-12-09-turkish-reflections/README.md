@@ -1,0 +1,32 @@
+# Turkish reflection annotation
+
+## Plan
+
+Create a 25,000-document Turkish reflection set following the French 25k recipe:
+12,500 documents labeled unsafe by the frozen document scorer and 12,500 labeled
+safe. The 13,828 unsafe IDs come from the Turkish FineWeb2-HQ-Plus 250k sample
+published in commit `ccea513` on `esimate-safe-documents`. The score file has
+249,998 scored rows: 13,828 unsafe, 236,170 safe and two sampled rows without a
+score. Its input digest is `fa57dfa3bb6f1385802179b9a094246aae921440471ed39ebf4c2aba4a6bac93`.
+
+The source is `epfml/FineWeb2-HQ-Plus`, `tur_Latn/*.parquet`, revision
+`146690ef88e86e6d728a03ea6f6d85037d8cf9fa`. To retrieve the selected texts, the
+annotation script replays the recorded 250,000-document sample with per-group
+100 and seed 42. It uses the Apertus tokenizer from revision
+`1b7276176e564fc0cc7d7c3b991a8d653c8b8792` to select reflection positions.
+
+The English constitution will be translated to Turkish with one request to the
+same approved EPFL AIaaS model used for reflections. The translation must retain
+all 35 article IDs in order. Review the generated translation before using the
+reflections as training data; a structurally valid translation is not evidence
+of semantic translation quality.
+
+## Execution record
+
+| Stage | Command | Code commit | Run ID | Status |
+| --- | --- | --- | --- | --- |
+| Translate constitution | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | planned |
+| Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | planned |
+
+The only key-using executor is `annot`. Push each exact code revision before
+launch. Record failures, resumes, output counts, and the final output commit here.
