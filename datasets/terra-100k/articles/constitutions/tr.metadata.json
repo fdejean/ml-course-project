@@ -4,5 +4,6 @@
   "translation_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
   "endpoint": "https://inference.rcp.epfl.ch/v1",
   "article_count": 35,
-  "output_sha256": "4914bbac90712f6eb3e3c2a97ff2a08e1e69e7ca93dd668421059d5acb04222d"
+  "output_sha256": "91955b2596fd3b591184c0063f1448f26db8fecd327147640452f3aba704d14d",
+  "heading_translation": "Assistant translation; article IDs preserved"
 }

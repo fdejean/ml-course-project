@@ -38,3 +38,13 @@ translation quality.
 
 The only key-using executor is `annot`. Push each exact code revision before
 launch. Record failures, resumes, output counts, and the final output commit here.
+
+## Corrected scope: unsafe only
+
+The balanced run was stopped on user correction. The replacement annotates all
+13,828 existing Turkish unsafe IDs, no safe documents and no new safety scoring.
+`annotate_tr_unsafe.py` reuses unsafe source prefixes collected by the stopped
+run, then finishes recovering the remainder of the pinned sample. Output goes
+to `runs/aiaas-deepseek/tr-unsafe-13828`. The constitution's headings are now
+translated into Turkish too, preserving the 35 article IDs. Failures are logged;
+missing successful reflections cause a nonzero exit rather than a false DONE.
