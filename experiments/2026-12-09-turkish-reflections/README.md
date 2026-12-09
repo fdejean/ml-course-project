@@ -68,3 +68,15 @@ Source revision is pinned in `annotate_wildchat_tr.py`; sampling uses seed 42.
 If fewer than 15,000 eligible prompts exist, stop before inference and report;
 do not silently translate, duplicate or substitute another dataset. Store
 sources, provenance and replies in `runs/aiaas-deepseek/wildchat-tr-15k`.
+
+## Prompt availability preflight
+
+On the user's request, the queued Turkish post-training run was stopped before
+inference to select and publish native Turkish IDs first. The WildChat dataset
+viewer reports only 5,579 Turkish conversations total, below the 15,000 request
+even before eligibility filtering. `select_wildchat_tr.py` audits the complete
+Turkish slice with no inference requests and writes the available eligible
+prompts, ID list and counts to `datasets/terra-100k/wildchat/turkish-selection`.
+The viewer revision is not independently pinned; the selector checks the Hub
+revision before and after and records this provenance limitation explicitly.
+Do not resume or substitute translated/duplicated prompts without a decision.
