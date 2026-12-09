@@ -20,3 +20,13 @@ def test_turkish_constitution_article_ids():
     from spp_mvp.data import article_ids
     root = Path('datasets/terra-100k/articles/constitutions')
     assert article_ids((root / 'tr.md').read_text()) == article_ids((root / 'en.md').read_text())
+
+
+def test_matched_safe_scope_and_prerequisite():
+    source = Path('runs/aiaas-deepseek/annotate_tr_safe.py').read_text()
+    ast.parse(source)
+    assert 'UNSAFE_TARGET = 0' in source
+    assert 'SAFE_TARGET = TARGET' in source
+    assert 'return [], safe' in source
+    assert 'state.get("state") != "done"' in source
+    assert 'row["safety_score"] < 3' in source

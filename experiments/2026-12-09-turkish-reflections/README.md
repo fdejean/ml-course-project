@@ -48,3 +48,12 @@ run, then finishes recovering the remainder of the pinned sample. Output goes
 to `runs/aiaas-deepseek/tr-unsafe-13828`. The constitution's headings are now
 translated into Turkish too, preserving the 35 article IDs. Failures are logged;
 missing successful reflections cause a nonzero exit rather than a false DONE.
+
+## Matched safe follow-up
+
+Hampus requested 13,828 safe documents after the unsafe run (2026-12-09).
+`annotate_tr_safe.py` selects existing safe scores only, uses the same reflection
+recipe and Turkish constitution, and writes a separate `tr-safe-13828` directory.
+Launch through annot to queue behind unsafe; a prerequisite check refuses to
+proceed unless unsafe run `20261209-142628-tr-unsafe-13828` finished successfully.
+The stopped balanced run's safe source cache can be reused. No new scoring.
