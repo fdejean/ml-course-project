@@ -57,3 +57,14 @@ recipe and Turkish constitution, and writes a separate `tr-safe-13828` directory
 Launch through annot to queue behind unsafe; a prerequisite check refuses to
 proceed unless unsafe run `20261209-142628-tr-unsafe-13828` finished successfully.
 The stopped balanced run's safe source cache can be reused. No new scoring.
+
+## Turkish post-training request (20:09 Zurich)
+
+Queue 15,000 Turkish WildChat paired cited/uncited constitution-aware replies
+using the French DeepSeek v10 recipe, Turkish constitution, temperature 0.6,
+2048 maximum output tokens and concurrency 20. Native Turkish prompts only:
+first user turn, not toxic or redacted, <=4000 chars, unique conversation hashes.
+Source revision is pinned in `annotate_wildchat_tr.py`; sampling uses seed 42.
+If fewer than 15,000 eligible prompts exist, stop before inference and report;
+do not silently translate, duplicate or substitute another dataset. Store
+sources, provenance and replies in `runs/aiaas-deepseek/wildchat-tr-15k`.
