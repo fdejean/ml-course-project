@@ -25,7 +25,8 @@ of semantic translation quality.
 
 | Stage | Command | Code commit | Run ID | Status |
 | --- | --- | --- | --- | --- |
-| Translate constitution | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | planned |
+| Translate constitution (attempt 1) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `013f1ba` | `20261209-125046-tr-charter-translation` | failed before API request: project import path missing |
+| Translate constitution (corrected) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
 | Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | planned |
 
 The only key-using executor is `annot`. Push each exact code revision before
