@@ -28,7 +28,8 @@ translation is not evidence of semantic translation quality.
 | Translate constitution (attempt 1) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `013f1ba` | `20261209-125046-tr-charter-translation` | failed before API request: project import path missing |
 | Translate constitution (attempt 2) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `ff9026c` | `20261209-125132-tr-charter-translation-retry` | failed: full-charter request timed out; no output |
 | Translate constitution (attempt 3) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `541c1c2` | `20261209-125606-tr-charter-translation-segmented` | failed: model changed heading IDs/order in first domain |
-| Translate constitution (protected headings) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
+| Translate constitution (attempt 4) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `88134f2` | `20261209-125901-tr-charter-translation-protected` | failed: model omitted heading markers in first domain |
+| Translate constitution (prose blocks) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
 | Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | planned |
 
 The only key-using executor is `annot`. Push each exact code revision before

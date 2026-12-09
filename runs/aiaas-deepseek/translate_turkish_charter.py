@@ -35,6 +35,42 @@ def load_key():
     return key
 
 
+def split_translation_blocks(piece):
+    """Keep Markdown headings/layout fixed and expose prose blocks for translation."""
+    segments = []
+    blocks = []
+    context = "Constitution preamble"
+    for part in re.split(r"(\n\s*\n)", piece):
+        if not part:
+            continue
+        stripped = part.strip()
+        if re.match(r"^\s{0,3}#{1,6}\s", part):
+            segments.append(("fixed", part))
+            context = stripped
+        elif not stripped or stripped == "---" or re.fullmatch(r"\*\*v[\d.]+\*\*", stripped):
+            segments.append(("fixed", part))
+        else:
+            block_id = len(blocks)
+            blocks.append({"id": block_id, "context": context, "text": part})
+            segments.append(("block", block_id))
+    return segments, blocks
+
+
+def parse_translations(content, blocks):
+    """Validate a model JSON response and return translated prose by block ID."""
+    content = content.strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE)
+    result = json.loads(content)
+    items = result.get("translations")
+    expected = list(range(len(blocks)))
+    if not isinstance(items, list) or [item.get("id") for item in items] != expected:
+        raise ValueError("translation JSON must contain every block ID exactly once and in order")
+    if any(not isinstance(item.get("text"), str) or not item["text"].strip() for item in items):
+        raise ValueError("translation JSON contains an empty or invalid text block")
+    return {item["id"]: item["text"] for item in items}
+
+
 def main():
     source = SOURCE.read_text(encoding="utf-8")
     expected_ids = article_ids(source)
@@ -61,23 +97,16 @@ def main():
             translated_piece = ""
         if not translated_piece:
             print(f"TRANSLATING domain={index}/6", flush=True)
-            headings = {}
-            marked_lines = []
-            for line in piece.splitlines():
-                if re.match(r"^\s{0,3}#{1,6}\s", line):
-                    marker = f"OCLWHEADING{len(headings):03d}TOKEN"
-                    headings[marker] = line
-                    marked_lines.append(marker)
-                else:
-                    marked_lines.append(line)
+            segments, blocks = split_translation_blocks(piece)
             prompt = (
-                "Translate this part of an English values charter into clear, natural "
-                "Turkish for an academic multilingual training dataset. Preserve the "
-                "meaning and caveats. Translate all prose into Turkish, but copy every "
-                "OCLWHEADING...TOKEN marker exactly once and in the same order; these "
-                "stand in for Markdown headings and will be restored mechanically. Do "
-                "not add commentary or omit text. Return only the translated text.\n\n"
-                "ENGLISH TEXT:\n" + "\n".join(marked_lines)
+                "Translate the prose blocks in this English values charter into clear, "
+                "natural Turkish for an academic multilingual training dataset. Use each "
+                "block's context heading to understand its meaning. Preserve meaning, "
+                "caveats, inline Markdown, and line breaks. Return only a JSON object of "
+                "the form {\"translations\":[{\"id\":0,\"text\":\"...\"}, ...]}; "
+                "include each supplied integer id exactly once and in order. Translate "
+                "only text fields; do not copy or modify context headings.\n\n"
+                + json.dumps({"blocks": blocks}, ensure_ascii=False)
             )
             try:
                 result = client.chat.completions.create(
@@ -95,15 +124,14 @@ def main():
                 )
                 raise SystemExit(1)
             translated_piece = (result.choices[0].message.content or "").strip()
-            found_markers = re.findall(r"OCLWHEADING\d{3}TOKEN", translated_piece)
-            expected_markers = list(headings)
-            if found_markers != expected_markers:
-                raise SystemExit(
-                    f"Domain {index} translation changed heading markers: "
-                    f"expected={expected_markers} found={found_markers}"
-                )
-            for marker, heading in headings.items():
-                translated_piece = translated_piece.replace(marker, heading)
+            try:
+                translations = parse_translations(translated_piece, blocks)
+            except Exception as exc:
+                raise SystemExit(f"Domain {index} returned invalid translation JSON: {exc}") from exc
+            translated_piece = "".join(
+                segment if kind == "fixed" else translations[segment]
+                for kind, segment in segments
+            ).strip()
             if article_ids(translated_piece) != source_piece_ids[index - 1]:
                 raise SystemExit(f"Domain {index} translation changed article IDs or order")
             chunk_path.write_text(translated_piece + "\n", encoding="utf-8")
