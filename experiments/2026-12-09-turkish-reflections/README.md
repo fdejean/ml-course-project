@@ -100,3 +100,10 @@ raises generation budget to 8192 (training sequence cap unchanged), logs finish
 reason/content length/completion-token count, and rejects truncated completions.
 Test on five previously failed prompts through annot before the full continuation.
 Preserve saved replies and retry failed IDs; never run outside annot.
+
+Probe `20261209-232651-tr-posttraining-json-probe` passed: 5/5 previously failed
+prompts succeeded on their first attempt, finish_reason=stop. Completion-token
+counts: 4187, 6485, 6774, 1999, 1892. Three exceed the prior 2048 budget,
+supporting the truncation hypothesis (old finish reasons were not recorded).
+Resume with the 584 original replies plus these five saved recoveries (589),
+retrying all remaining failed IDs. Generation budget 8192; JSON mode enabled.
