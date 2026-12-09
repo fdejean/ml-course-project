@@ -33,7 +33,7 @@ translation quality.
 | Translate constitution (attempt 5) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `02dbff7` | `20261209-130312-tr-charter-translation-prose` | failed: returned prose JSON was malformed |
 | Translate constitution (attempt 6) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `7ca0ccc` | `20261209-130607-tr-charter-translation-json` | failed: domain 2 prose JSON was malformed |
 | Translate constitution (small prose batches) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `4c64df4` | `20261209-131211-tr-charter-translation-batched` | done; output commit `15918f8`; 35 IDs; output SHA-256 `4914bbac90712f6eb3e3c2a97ff2a08e1e69e7ca93dd668421059d5acb04222d` |
-| Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | ready to launch after this record is pushed |
+| Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | `ad2d6309c8f72ba404495c4e655ae1643394e06e` | `20261209-132424-tr-reflections-25k` | running; target 12,500 safe + 12,500 unsafe; pinned commit is pushed |
 
 The only key-using executor is `annot`. Push each exact code revision before
 launch. Record failures, resumes, output counts, and the final output commit here.
