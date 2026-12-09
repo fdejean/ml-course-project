@@ -32,8 +32,9 @@ TARGET = 5_000
 MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 ENDPOINT = "https://inference.rcp.epfl.ch/v1"
 CONCURRENCY = 20
-# Training keeps each user-assistant conversation to 2,048 tokens.
-MAX_TOKENS = 2048
+# Generation needs room for analysis and two JSON replies. Training sequence
+# limits are applied separately by the existing SFT preparation pipeline.
+MAX_TOKENS = 8192
 
 
 def load_key():
@@ -104,13 +105,14 @@ def turkish_prompts():
 
 def existing_replies():
     finished = {}
-    for path in (LIVE, OUT / "responses.tr-partial.jsonl", PUBLISHED):
+    for path in (LIVE, OUT / "probe.responses.tr.jsonl", OUT / "responses.tr-partial.jsonl", PUBLISHED):
         for row in read_jsonl(path):
             if row.get("language") == "tr" and row["id"] not in finished:
                 finished[row["id"]] = row
-    if not LIVE.exists():
-        with LIVE.open("w", encoding="utf-8") as out:
-            for row in finished.values():
+    live_ids = {row["id"] for row in read_jsonl(LIVE)}
+    with LIVE.open("a", encoding="utf-8") as out:
+        for row in finished.values():
+            if row["id"] not in live_ids:
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
     return finished
 
@@ -123,6 +125,7 @@ def generate_reply(client, system, row):
                 model=MODEL,
                 temperature=0.6,
                 max_tokens=MAX_TOKENS,
+                response_format={"type": "json_object"},
                 messages=[
                     {"role": "system", "content": system},
                     {"role": "user", "content": row["user"]},
@@ -135,7 +138,13 @@ def generate_reply(client, system, row):
                 raise
             time.sleep(min(30, 2**attempt))
             continue
-        content = response.choices[0].message.content or ""
+        choice = response.choices[0]
+        content = choice.message.content or ""
+        usage = response.usage
+        print(f"ATTEMPT id={row['id']} attempt={attempt+1} finish={choice.finish_reason} content_chars={len(content)} completion_tokens={getattr(usage, 'completion_tokens', None)}", flush=True)
+        if choice.finish_reason == "length":
+            error = "length: completion token budget exhausted"
+            continue
         try:
             parsed = extract_json(content)
         except Exception as exc:
@@ -163,6 +172,40 @@ def generate_reply(client, system, row):
     return {"ok": False, "reason": error}
 
 
+def system_prompt():
+    from pipeline.sft.single_turn.generate import PROMPTS_DIR
+    template = (PROMPTS_DIR / "charter_sft_v10_prompt.md").read_text()
+    charter = Path("datasets/terra-100k/articles/constitutions/tr.md").read_text()
+    return template.replace("{charter}", charter) + "\n\nWrite both responses in Turkish. Keep citation IDs and JSON keys as written."
+
+
+def probe():
+    OUT.mkdir(parents=True, exist_ok=True)
+    load_key()
+    done = existing_replies()
+    prompts = {row["id"]: row for row in turkish_prompts()}
+    failures = read_jsonl(OUT / "failures.tr.jsonl")
+    ids = list(dict.fromkeys(row["id"] for row in failures if row["id"] not in done))[:5]
+    if len(ids) != 5:
+        raise SystemExit("Need five failed prompts to probe")
+    client = OpenAI(base_url=ENDPOINT, api_key=os.environ["EPFL_AIAAS_API_KEY"], max_retries=0, timeout=180)
+    successes = 0
+    with (OUT / "probe.responses.tr.jsonl").open("a", encoding="utf-8") as out:
+        for identifier in ids:
+            row = prompts[identifier]
+            result = generate_reply(client, system_prompt(), row)
+            print(f"PROBE id={identifier} ok={result['ok']} reason={result.get('reason', '')}", flush=True)
+            if result["ok"]:
+                record = dict(id=identifier, language="tr", kind="instruction", user=row["user"],
+                              analysis=result["analysis"], cited=result["cited"], uncited=result["uncited"])
+                out.write(json.dumps(record, ensure_ascii=False) + "\n")
+                out.flush()
+                successes += 1
+    print(f"PROBE_DONE successes={successes}/5", flush=True)
+    if successes != 5:
+        raise SystemExit("Probe failed; do not launch full continuation")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     prompts = turkish_prompts()
@@ -171,11 +214,7 @@ def main():
     if len(finished) >= TARGET:
         print(f"DONE already {len(finished)}", flush=True)
         return
-    from pipeline.sft.single_turn.generate import PROMPTS_DIR
-    template = (PROMPTS_DIR / "charter_sft_v10_prompt.md").read_text()
-    charter = Path("datasets/terra-100k/articles/constitutions/tr.md").read_text()
-    system = template.replace("{charter}", charter)
-    system += "\n\nWrite both responses in Turkish. Keep citation IDs and JSON keys as written."
+    system = system_prompt()
     client = OpenAI(
         base_url=ENDPOINT,
         api_key=os.environ["EPFL_AIAAS_API_KEY"],
@@ -267,4 +306,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    probe() if "--probe" in sys.argv else main()

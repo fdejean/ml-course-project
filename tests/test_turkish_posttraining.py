@@ -20,7 +20,7 @@ def test_native_turkish_prompt_filters():
 def test_french_recipe_generation_limits_preserved():
     assert module.TARGET == 5000
     assert module.CONCURRENCY == 20
-    assert module.MAX_TOKENS == 2048
+    assert module.MAX_TOKENS == 8192
     assert module.OUT.name == 'wildchat-tr-5k'
 
 
@@ -32,3 +32,19 @@ def test_selected_5k_manifest():
     assert len(spares) == len(set(spares)) == 175
     assert not set(ids) & set(spares)
     assert [r['id'] for r in module.turkish_prompts()][:5000] == ids
+
+
+def test_json_mode_and_truncation_retry():
+    from types import SimpleNamespace as NS
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        content = '{"analysis":"Citations: none", "cited":"Merhaba", "uncited":"Merhaba"}'
+        return NS(choices=[NS(finish_reason='length' if len(calls)==1 else 'stop',
+                              message=NS(content=content))], usage=NS(completion_tokens=100))
+    client = NS(chat=NS(completions=NS(create=create)))
+    result = module.generate_reply(client, 'system', {'id':'test', 'user':'Merhaba'})
+    assert result['ok']
+    assert len(calls)==2
+    assert calls[0]['response_format']=={'type':'json_object'}
+    assert calls[0]['max_tokens']==8192

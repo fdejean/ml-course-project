@@ -89,3 +89,14 @@ for rejected generations, as in the French replacement policy. Generation
 loads this published source manifest directly (no source scan), uses the Turkish
 constitution, and stops after 5,000 successful paired cited/uncited replies.
 Outputs: `runs/aiaas-deepseek/wildchat-tr-5k`. Queue behind the safe run via annot.
+
+## Post-training JSON failure investigation
+
+Stopped at 584 saved replies and 229 failed prompt IDs: all failures were JSON
+parsing failures, 125 with empty content. The old 2048 token generation budget
+may have been consumed by reasoning or truncated paired output; old logs lack
+finish reasons so this is not proven. Continuation requests JSON-object mode,
+raises generation budget to 8192 (training sequence cap unchanged), logs finish
+reason/content length/completion-token count, and rejects truncated completions.
+Test on five previously failed prompts through annot before the full continuation.
+Preserve saved replies and retry failed IDs; never run outside annot.
