@@ -15,11 +15,12 @@ annotation script replays the recorded 250,000-document sample with per-group
 100 and seed 42. It uses the Apertus tokenizer from revision
 `1b7276176e564fc0cc7d7c3b991a8d653c8b8792` to select reflection positions.
 
-The English constitution will be translated to Turkish in six domain-sized
-requests to the same approved EPFL AIaaS model used for reflections. The
-translation must retain all 35 article IDs in order. Review the generated
-translation before using the reflections as training data; a structurally valid
-translation is not evidence of semantic translation quality.
+The English constitution was translated to Turkish in small prose-block requests
+to the same approved EPFL AIaaS model used for reflections. Its 35 article IDs
+were validated in order; Markdown headings remain in English while the prose is
+Turkish. Review the generated translation before using the reflections as
+training data; a structurally valid translation is not evidence of semantic
+translation quality.
 
 ## Execution record
 
@@ -31,8 +32,8 @@ translation is not evidence of semantic translation quality.
 | Translate constitution (attempt 4) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `88134f2` | `20261209-125901-tr-charter-translation-protected` | failed: model omitted heading markers in first domain |
 | Translate constitution (attempt 5) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `02dbff7` | `20261209-130312-tr-charter-translation-prose` | failed: returned prose JSON was malformed |
 | Translate constitution (attempt 6) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `7ca0ccc` | `20261209-130607-tr-charter-translation-json` | failed: domain 2 prose JSON was malformed |
-| Translate constitution (small prose batches) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
-| Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | planned |
+| Translate constitution (small prose batches) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `4c64df4` | `20261209-131211-tr-charter-translation-batched` | done; output commit `15918f8`; 35 IDs; output SHA-256 `4914bbac90712f6eb3e3c2a97ff2a08e1e69e7ca93dd668421059d5acb04222d` |
+| Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | ready to launch after this record is pushed |
 
 The only key-using executor is `annot`. Push each exact code revision before
 launch. Record failures, resumes, output counts, and the final output commit here.
