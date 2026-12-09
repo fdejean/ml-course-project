@@ -18,7 +18,17 @@ def test_native_turkish_prompt_filters():
 
 
 def test_french_recipe_generation_limits_preserved():
-    assert module.TARGET == 15000
+    assert module.TARGET == 5000
     assert module.CONCURRENCY == 20
     assert module.MAX_TOKENS == 2048
-    assert module.OUT.name == 'wildchat-tr-15k'
+    assert module.OUT.name == 'wildchat-tr-5k'
+
+
+def test_selected_5k_manifest():
+    root = Path('datasets/terra-100k/wildchat/turkish-selection')
+    ids = (root / 'selected-5000-prompt-ids.tr.txt').read_text().splitlines()
+    spares = (root / 'spare-175-prompt-ids.tr.txt').read_text().splitlines()
+    assert len(ids) == len(set(ids)) == 5000
+    assert len(spares) == len(set(spares)) == 175
+    assert not set(ids) & set(spares)
+    assert [r['id'] for r in module.turkish_prompts()][:5000] == ids

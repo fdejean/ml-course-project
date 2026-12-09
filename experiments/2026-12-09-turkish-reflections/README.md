@@ -80,3 +80,12 @@ prompts, ID list and counts to `datasets/terra-100k/wildchat/turkish-selection`.
 The viewer revision is not independently pinned; the selector checks the Hub
 revision before and after and records this provenance limitation explicitly.
 Do not resume or substitute translated/duplicated prompts without a decision.
+
+## Authorized 5k post-training follow-up
+
+User reduced target to 5,000 Turkish replies. Primary IDs are published in
+`selected-5000-prompt-ids.tr.txt`; the remaining 175 eligible prompts are spares
+for rejected generations, as in the French replacement policy. Generation
+loads this published source manifest directly (no source scan), uses the Turkish
+constitution, and stops after 5,000 successful paired cited/uncited replies.
+Outputs: `runs/aiaas-deepseek/wildchat-tr-5k`. Queue behind the safe run via annot.

@@ -1,4 +1,4 @@
-"""Generate constitution-aware replies for 15,000 Turkish WildChat prompts.
+"""Generate constitution-aware replies for 5,000 Turkish WildChat prompts.
 
 Uses DLAB's charter SFT v10 prompt and keeps both the cited and uncited
 replies. All parallel requests are Turkish. Replies already written are kept.
@@ -24,11 +24,11 @@ from pipeline.api import extract_json
 from pipeline.sft.single_turn.canaries import is_skip_response
 from pipeline.sft.single_turn.generate import has_identity_leak, render_system_prompt
 
-OUT = Path("runs/aiaas-deepseek/wildchat-tr-15k")
+OUT = Path("runs/aiaas-deepseek/wildchat-tr-5k")
 PROMPTS = OUT / "wildchat-prompts.jsonl"
 PUBLISHED = Path("datasets/terra-100k/wildchat/aiaas-deepseek-tr-replies.jsonl")
 LIVE = OUT / "responses.tr.jsonl"
-TARGET = 15_000
+TARGET = 5_000
 MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 ENDPOINT = "https://inference.rcp.epfl.ch/v1"
 CONCURRENCY = 20
@@ -86,30 +86,14 @@ def eligible_prompt(row):
 
 
 def turkish_prompts():
-    rows = read_jsonl(PROMPTS)
-    if not rows:
-        from spp_mvp.data import wildchat_rows
-        seen = set()
-        scanned = 0
-        started = time.perf_counter()
-        for source in wildchat_rows(REVISION, seed=42):
-            scanned += 1
-            row = eligible_prompt(source)
-            if row and row["id"] not in seen:
-                rows.append(row)
-                seen.add(row["id"])
-            if scanned % 10000 == 0:
-                print(f"SCAN seen={scanned} turkish={len(rows)}/{TARGET} elapsed={time.perf_counter()-started:.0f}s", flush=True)
-            if len(rows) >= TARGET + 1000:
-                break
-        with PROMPTS.open("w", encoding="utf-8") as out:
-            for row in rows:
-                out.write(json.dumps(row, ensure_ascii=False) + "\n")
-        (OUT / "source.metadata.json").write_text(json.dumps({
-            "repo": "allenai/WildChat-1M", "revision": REVISION, "seed": 42,
-            "language": "Turkish", "eligible": len(rows), "target": TARGET,
-            "filters": "first user turn, not toxic/redacted, 1..4000 chars, unique conversation hash",
-        }, indent=2) + "\n")
+    source = Path("datasets/terra-100k/wildchat/turkish-selection/available-prompts.jsonl")
+    rows = read_jsonl(source)
+    OUT.mkdir(parents=True, exist_ok=True)
+    # Published first 5,000 IDs are primary; remaining eligible IDs are spares
+    # for rejected generations, matching the French replacement policy.
+    primary = id_lines(source.parent / "selected-5000-prompt-ids.tr.txt")
+    if len(primary) != TARGET or primary != [row["id"] for row in rows[:TARGET]]:
+        raise SystemExit("Selected Turkish 5k IDs do not match the published manifest")
     if len(rows) < TARGET:
         raise SystemExit(f"Only {len(rows)} eligible native Turkish prompts; need {TARGET}. No inference requests made.")
     if len({row["id"] for row in rows}) != len(rows) or any(row["language"] != "tr" for row in rows):
