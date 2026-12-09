@@ -15,18 +15,19 @@ annotation script replays the recorded 250,000-document sample with per-group
 100 and seed 42. It uses the Apertus tokenizer from revision
 `1b7276176e564fc0cc7d7c3b991a8d653c8b8792` to select reflection positions.
 
-The English constitution will be translated to Turkish with one request to the
-same approved EPFL AIaaS model used for reflections. The translation must retain
-all 35 article IDs in order. Review the generated translation before using the
-reflections as training data; a structurally valid translation is not evidence
-of semantic translation quality.
+The English constitution will be translated to Turkish in six domain-sized
+requests to the same approved EPFL AIaaS model used for reflections. The
+translation must retain all 35 article IDs in order. Review the generated
+translation before using the reflections as training data; a structurally valid
+translation is not evidence of semantic translation quality.
 
 ## Execution record
 
 | Stage | Command | Code commit | Run ID | Status |
 | --- | --- | --- | --- | --- |
 | Translate constitution (attempt 1) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `013f1ba` | `20261209-125046-tr-charter-translation` | failed before API request: project import path missing |
-| Translate constitution (corrected) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
+| Translate constitution (attempt 2) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | `ff9026c` | `20261209-125132-tr-charter-translation-retry` | failed: full-charter request timed out; no output |
+| Translate constitution (segmented) | `uv run python runs/aiaas-deepseek/translate_turkish_charter.py` | pending | pending | code fix in progress |
 | Annotate balanced reflections | `uv run python runs/aiaas-deepseek/annotate_tr_balanced.py` | pending | pending | planned |
 
 The only key-using executor is `annot`. Push each exact code revision before

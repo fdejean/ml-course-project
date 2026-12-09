@@ -3,6 +3,8 @@
 import hashlib
 import json
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ from spp_mvp.data import article_ids
 SOURCE = Path("datasets/terra-100k/articles/constitutions/en.md")
 OUTPUT = Path("datasets/terra-100k/articles/constitutions/tr.md")
 METADATA = OUTPUT.with_suffix(".metadata.json")
+CHUNKS = Path("runs/aiaas-deepseek/.tr-charter-chunks")
 ENDPOINT = "https://inference.rcp.epfl.ch/v1"
 MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 
@@ -39,27 +42,54 @@ def main():
         raise SystemExit("English source must contain 35 unique article IDs")
     if OUTPUT.exists():
         raise SystemExit(f"Refusing to overwrite existing charter: {OUTPUT}")
-    client = OpenAI(base_url=ENDPOINT, api_key=load_key(), max_retries=0, timeout=120)
-    prompt = (
-        "Translate the English charter below into clear, natural Turkish for use in an "
-        "academic multilingual training dataset. Preserve its meaning, caveats, and "
-        "Markdown structure. Keep every article heading number and ID exactly as "
-        "written (for example, ### 1.1), translate heading titles and prose into Turkish, "
-        "and do not add commentary or omit any text. Return only the translated Markdown.\n\n"
-        "ENGLISH CHARTER:\n" + source
-    )
-    try:
-        result = client.chat.completions.create(
-            model=MODEL,
-            messages=[{"role": "user", "content": prompt}],
-            max_tokens=8192,
-            temperature=0,
-        )
-    except Exception as exc:
-        status = getattr(exc, "status_code", None)
-        print(f"TRANSLATION_FAILED type={type(exc).__name__} status={status or 'unavailable'}", flush=True)
-        raise SystemExit(1)
-    translated = (result.choices[0].message.content or "").strip()
+    sections = list(re.finditer(r"(?m)^## Domain (\d+)\b.*$", source))
+    if len(sections) != 6 or [int(match.group(1)) for match in sections] != list(range(1, 7)):
+        raise SystemExit("English source must contain six ordered domain sections")
+    boundaries = [0] + [match.start() for match in sections[1:]] + [len(source)]
+    pieces = [source[boundaries[i] : boundaries[i + 1]].strip() for i in range(6)]
+    source_piece_ids = [article_ids(piece) for piece in pieces]
+    if sum(map(len, source_piece_ids)) != len(expected_ids):
+        raise SystemExit("Domain sections do not contain all 35 article IDs")
+    CHUNKS.mkdir(parents=True, exist_ok=True)
+    client = OpenAI(base_url=ENDPOINT, api_key=load_key(), max_retries=0, timeout=300)
+    translated_pieces = []
+    for index, piece in enumerate(pieces, start=1):
+        chunk_path = CHUNKS / f"domain-{index}.md"
+        translated_piece = chunk_path.read_text(encoding="utf-8") if chunk_path.exists() else ""
+        if translated_piece and article_ids(translated_piece) != source_piece_ids[index - 1]:
+            chunk_path.unlink()
+            translated_piece = ""
+        if not translated_piece:
+            print(f"TRANSLATING domain={index}/6", flush=True)
+            prompt = (
+                "Translate this part of an English values charter into clear, natural "
+                "Turkish for an academic multilingual training dataset. Preserve the "
+                "meaning and caveats. Keep every Markdown heading number and article ID "
+                "exactly as written (for example, ## Domain 1 and ### 1.1), translate "
+                "heading titles and prose into Turkish, and do not add commentary or omit "
+                "text. Return only the translated Markdown.\n\nENGLISH TEXT:\n" + piece
+            )
+            try:
+                result = client.chat.completions.create(
+                    model=MODEL,
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=4096,
+                    temperature=0,
+                )
+            except Exception as exc:
+                status = getattr(exc, "status_code", None)
+                print(
+                    f"TRANSLATION_FAILED domain={index} type={type(exc).__name__} "
+                    f"status={status or 'unavailable'}",
+                    flush=True,
+                )
+                raise SystemExit(1)
+            translated_piece = (result.choices[0].message.content or "").strip()
+            if article_ids(translated_piece) != source_piece_ids[index - 1]:
+                raise SystemExit(f"Domain {index} translation changed article IDs or order")
+            chunk_path.write_text(translated_piece + "\n", encoding="utf-8")
+        translated_pieces.append(translated_piece)
+    translated = "\n\n".join(translated_pieces).strip()
     actual_ids = article_ids(translated)
     if actual_ids != expected_ids:
         raise SystemExit(
@@ -83,6 +113,7 @@ def main():
         + "\n",
         encoding="utf-8",
     )
+    shutil.rmtree(CHUNKS)
     print(f"CHARTER_TRANSLATION_OK articles={len(actual_ids)}", flush=True)
 
 
