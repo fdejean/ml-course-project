@@ -46,11 +46,15 @@ def load_annotate():
 
 def turkish_done():
     ids = []
-    for path in (
+    paths = (
         ROOT / "annotated-document-ids.txt",
-        ROOT / "aiaas-deepseek-document-ids.txt",
-    ):
-        ids.extend(line for line in path.read_text().splitlines() if line.startswith("tr:"))
+        ROOT / "aiaas-deepseek-en-25k-document-ids.txt",
+        ROOT / "aiaas-deepseek-fr-25k-document-ids.txt",
+        OUT / "document-ids.txt",
+    )
+    for path in paths:
+        if path.exists():
+            ids.extend(line for line in path.read_text().splitlines() if line.startswith("tr:"))
     if len(ids) != len(set(ids)):
         raise SystemExit("Turkish Terra and DeepSeek IDs overlap")
     return ids
