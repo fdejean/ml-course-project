@@ -61,13 +61,23 @@ def main():
             translated_piece = ""
         if not translated_piece:
             print(f"TRANSLATING domain={index}/6", flush=True)
+            headings = {}
+            marked_lines = []
+            for line in piece.splitlines():
+                if re.match(r"^\s{0,3}#{1,6}\s", line):
+                    marker = f"OCLWHEADING{len(headings):03d}TOKEN"
+                    headings[marker] = line
+                    marked_lines.append(marker)
+                else:
+                    marked_lines.append(line)
             prompt = (
                 "Translate this part of an English values charter into clear, natural "
                 "Turkish for an academic multilingual training dataset. Preserve the "
-                "meaning and caveats. Keep every Markdown heading number and article ID "
-                "exactly as written (for example, ## Domain 1 and ### 1.1), translate "
-                "heading titles and prose into Turkish, and do not add commentary or omit "
-                "text. Return only the translated Markdown.\n\nENGLISH TEXT:\n" + piece
+                "meaning and caveats. Translate all prose into Turkish, but copy every "
+                "OCLWHEADING...TOKEN marker exactly once and in the same order; these "
+                "stand in for Markdown headings and will be restored mechanically. Do "
+                "not add commentary or omit text. Return only the translated text.\n\n"
+                "ENGLISH TEXT:\n" + "\n".join(marked_lines)
             )
             try:
                 result = client.chat.completions.create(
@@ -85,6 +95,15 @@ def main():
                 )
                 raise SystemExit(1)
             translated_piece = (result.choices[0].message.content or "").strip()
+            found_markers = re.findall(r"OCLWHEADING\d{3}TOKEN", translated_piece)
+            expected_markers = list(headings)
+            if found_markers != expected_markers:
+                raise SystemExit(
+                    f"Domain {index} translation changed heading markers: "
+                    f"expected={expected_markers} found={found_markers}"
+                )
+            for marker, heading in headings.items():
+                translated_piece = translated_piece.replace(marker, heading)
             if article_ids(translated_piece) != source_piece_ids[index - 1]:
                 raise SystemExit(f"Domain {index} translation changed article IDs or order")
             chunk_path.write_text(translated_piece + "\n", encoding="utf-8")
