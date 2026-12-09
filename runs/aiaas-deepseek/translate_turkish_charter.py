@@ -112,7 +112,8 @@ def main():
                 result = client.chat.completions.create(
                     model=MODEL,
                     messages=[{"role": "user", "content": prompt}],
-                    max_tokens=4096,
+                    response_format={"type": "json_object"},
+                    max_tokens=8192,
                     temperature=0,
                 )
             except Exception as exc:
