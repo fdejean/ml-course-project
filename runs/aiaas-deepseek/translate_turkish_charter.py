@@ -98,37 +98,57 @@ def main():
         if not translated_piece:
             print(f"TRANSLATING domain={index}/6", flush=True)
             segments, blocks = split_translation_blocks(piece)
-            prompt = (
-                "Translate the prose blocks in this English values charter into clear, "
-                "natural Turkish for an academic multilingual training dataset. Use each "
-                "block's context heading to understand its meaning. Preserve meaning, "
-                "caveats, inline Markdown, and line breaks. Return only a JSON object of "
-                "the form {\"translations\":[{\"id\":0,\"text\":\"...\"}, ...]}; "
-                "include each supplied integer id exactly once and in order. Translate "
-                "only text fields; do not copy or modify context headings.\n\n"
-                + json.dumps({"blocks": blocks}, ensure_ascii=False)
-            )
-            try:
-                result = client.chat.completions.create(
-                    model=MODEL,
-                    messages=[{"role": "user", "content": prompt}],
-                    response_format={"type": "json_object"},
-                    max_tokens=8192,
-                    temperature=0,
-                )
-            except Exception as exc:
-                status = getattr(exc, "status_code", None)
-                print(
-                    f"TRANSLATION_FAILED domain={index} type={type(exc).__name__} "
-                    f"status={status or 'unavailable'}",
-                    flush=True,
-                )
-                raise SystemExit(1)
-            translated_piece = (result.choices[0].message.content or "").strip()
-            try:
-                translations = parse_translations(translated_piece, blocks)
-            except Exception as exc:
-                raise SystemExit(f"Domain {index} returned invalid translation JSON: {exc}") from exc
+            translations = {}
+            for group_index, offset in enumerate(range(0, len(blocks), 3), start=1):
+                group = [
+                    {**block, "id": local_id}
+                    for local_id, block in enumerate(blocks[offset : offset + 3])
+                ]
+                cache_path = CHUNKS / f"domain-{index}-group-{group_index}.json"
+                if cache_path.exists():
+                    content = cache_path.read_text(encoding="utf-8")
+                else:
+                    print(
+                        f"TRANSLATING domain={index}/6 group={group_index}/"
+                        f"{(len(blocks) + 2) // 3}",
+                        flush=True,
+                    )
+                    prompt = (
+                        "Translate the prose blocks in this English values charter into "
+                        "clear, natural Turkish for an academic multilingual training "
+                        "dataset. Use each context heading to understand meaning. Preserve "
+                        "caveats, inline Markdown, and line breaks. Return only a JSON object "
+                        "of the form {\"translations\":[{\"id\":0,\"text\":\"...\"}, ...]}; "
+                        "include each supplied integer id exactly once and in order. Translate "
+                        "only text fields.\n\n"
+                        + json.dumps({"blocks": group}, ensure_ascii=False)
+                    )
+                    try:
+                        result = client.chat.completions.create(
+                            model=MODEL,
+                            messages=[{"role": "user", "content": prompt}],
+                            response_format={"type": "json_object"},
+                            max_tokens=4096,
+                            temperature=0,
+                        )
+                    except Exception as exc:
+                        status = getattr(exc, "status_code", None)
+                        print(
+                            f"TRANSLATION_FAILED domain={index} group={group_index} "
+                            f"type={type(exc).__name__} status={status or 'unavailable'}",
+                            flush=True,
+                        )
+                        raise SystemExit(1)
+                    content = (result.choices[0].message.content or "").strip()
+                    cache_path.write_text(content + "\n", encoding="utf-8")
+                try:
+                    group_translations = parse_translations(content, group)
+                except Exception as exc:
+                    cache_path.unlink(missing_ok=True)
+                    raise SystemExit(
+                        f"Domain {index}, group {group_index} returned invalid JSON: {exc}"
+                    ) from exc
+                translations.update({offset + local_id: text for local_id, text in group_translations.items()})
             translated_piece = "".join(
                 segment if kind == "fixed" else translations[segment]
                 for kind, segment in segments
@@ -136,6 +156,8 @@ def main():
             if article_ids(translated_piece) != source_piece_ids[index - 1]:
                 raise SystemExit(f"Domain {index} translation changed article IDs or order")
             chunk_path.write_text(translated_piece + "\n", encoding="utf-8")
+            for cache_path in CHUNKS.glob(f"domain-{index}-group-*.json"):
+                cache_path.unlink()
         translated_pieces.append(translated_piece)
     translated = "\n\n".join(translated_pieces).strip()
     actual_ids = article_ids(translated)
