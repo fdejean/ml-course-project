@@ -107,3 +107,15 @@ counts: 4187, 6485, 6774, 1999, 1892. Three exceed the prior 2048 budget,
 supporting the truncation hypothesis (old finish reasons were not recorded).
 Resume with the 584 original replies plus these five saved recoveries (589),
 retrying all remaining failed IDs. Generation budget 8192; JSON mode enabled.
+
+## Completed Turkish post-training (2026-12-10)
+
+Run `20261209-233051-tr-posttraining-5k-resumed` finished at 05:17:57 Zurich,
+starting 23:30:53 (5h47m04s). Exact launched commit: bfb1c7733962ec1a04648256efa6c15c0765b853.
+5,000 unique native Turkish prompts have paired cited/uncited replies; verified
+against published source IDs and original prompt text, language fields, nonempty
+reply fields and final reply-ID manifest. 159 replies use the authorized spare
+pool. The resumed run reported 165 failed prompt evaluations (replaced with
+spares); this is not a zero-failure run. The 5,000 target was met. Original 584
+replies and five successful probe recoveries were preserved. No model training
+was launched. This validation checks schema/IDs, not human semantic quality.
