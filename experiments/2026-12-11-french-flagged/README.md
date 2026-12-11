@@ -18,3 +18,13 @@ Source selection is classifier-enriched and is not a representative corpus sampl
 
 Outputs: runs/aiaas-deepseek/fr-flagged-unsafe-52291. Exact launch commit is
 recorded in annot run metadata; publish outputs on that run branch when finished.
+
+## Unsafe run completed
+
+Run 20261211-000334-fr-flagged-unsafe-52291 completed 2026-12-11 at 18:36:49
+Zurich (started 00:03:39; wall time 18h33m10s including prefix preparation).
+Launched code commit 8da40a38bc8b21a6dffabee7816ad57a149b4989.
+52,291 unique French unsafe reflections, zero failures. Verified complete source
+ID coverage, language/label fields, nonempty reflections and both ID manifests.
+This is structural validation, not human semantic review. Source prefixes exceed
+50 MB and are stored via Git LFS. Matched safe run remains separate.
