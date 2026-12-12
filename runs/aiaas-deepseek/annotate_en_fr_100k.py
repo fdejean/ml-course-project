@@ -66,6 +66,11 @@ def prepare(rows, out, language):
             now=time.monotonic()
             if now-last>=30:
                 print(f'PREPARE seen={processed} recovered={len(have)}/{len(wanted)}',flush=True);last=now
+        # Unsafe union includes scored but not yet annotated Terra documents.
+        # These are outside both the pinned 500k pool and flagged full-text files.
+        for doc in read_rows('datasets/terra-100k/articles/corpus.jsonl'):
+            if doc['doc_id'] in wanted and doc['doc_id'] not in have:
+                consume(doc)
         flagged={r['doc_id'] for r in rows if r['source']=='flagged'}
         if flagged_missing:
             for doc in read_rows(f'runs/safety/{language}-flagged-0.8.unsafe.jsonl'):
@@ -103,6 +108,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--language',choices=['en','fr'],required=True)
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
+    parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
     args=parser.parse_args();unsafe=args.label=='unsafe'
     out=Path(f'runs/aiaas-deepseek/en-fr-100k/{args.language}-{args.label}')
     out.mkdir(parents=True,exist_ok=True)
@@ -110,6 +116,12 @@ def main():
     wanted={r['doc_id']:r for r in rows}
     done=completed(out/'reflections.jsonl',wanted)
     print(f'START {args.language}-{args.label} existing={len(baseline)} new_done={len(done)}/{len(rows)} total_target=100000',flush=True)
+    cache=out/'sources.jsonl'
+    if args.cache_from and not cache.exists():
+        with cache.open('w',encoding='utf-8') as stream:
+            for row in read_rows(args.cache_from):
+                if row['doc_id'] not in wanted:raise ValueError('Cache ID outside selection')
+                stream.write(json.dumps(row,ensure_ascii=False)+'\n')
     texts=prepare(rows,out,args.language)
     module=helpers().load_annotate()
     assert module.CONCURRENCY<=20

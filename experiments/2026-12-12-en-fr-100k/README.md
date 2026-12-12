@@ -36,3 +36,14 @@ not regenerated. On completion validate counts, label membership, IDs and schema
 track outputs >50 MB with LFS, commit/push its run branch and open a fork PR.
 Automatic model-based monitoring has a known tool-access blocker; launching the
 serial queue does not establish working alerts or automatic output publication.
+
+## Source recovery correction (2026-12-12)
+
+Initial French unsafe preparation recovered 34,765/34,965 texts and stopped before
+inference: 200 selected unsafe IDs are from the scored original Terra corpus,
+not the 500k pool or flagged inputs. All 200 found in the local frozen corpus.
+Runner now checks that corpus before replaying the pool. Selection is unchanged;
+no labels or IDs substituted. A --cache-from option reuses already recovered
+prefixes. Requeue the French unsafe run with its old prefix cache; replace the
+queued English jobs with the same patched code to prevent the same source issue.
+The active French safe job is unaffected because all its IDs come from the pool.

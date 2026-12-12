@@ -24,3 +24,9 @@ def test_runner_streams_json_lines_and_targets_100k():
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     assert len(module.selection('fr',True)[0])==34965
     assert module.helpers().load_annotate().CONCURRENCY==20
+
+
+def test_terra_source_recovery_precedes_pool_scan():
+    source=Path('runs/aiaas-deepseek/annotate_en_fr_100k.py').read_text()
+    assert source.index("read_rows('datasets/terra-100k/articles/corpus.jsonl')") < source.index('for doc in sample_documents(')
+    assert "parser.add_argument('--cache-from'" in source
