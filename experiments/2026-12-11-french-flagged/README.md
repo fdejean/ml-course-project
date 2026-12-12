@@ -29,3 +29,12 @@ No new classification, no unsafe documents. Text recovery replays the pinned
 500k sample with seed 2026/per-group 1000, then the same French reflection recipe.
 The annot queue serializes the key and a state guard requires the unsafe run to
 finish successfully first. Output: runs/aiaas-deepseek/fr-safe-matched-52291.
+
+## Matched safe completed
+
+Run 20261211-153950-fr-safe-matched-52291 produced 52,290 valid reflections
+then exited short at 2026-12-12 04:50:03 after one empty-JSON failure. Resumed
+at 13:52:43, recovered the last missing document and finished 13:56:08 Zurich.
+All 52,291 unique selected safe IDs, language/label fields, nonempty reflections
+and manifests validated. Source-prefix cache uses Git LFS (>50 MB). Exact code
+4d8be74a5ee43321c37724017d4bf4c0ecedca0d; no documents were substituted.
