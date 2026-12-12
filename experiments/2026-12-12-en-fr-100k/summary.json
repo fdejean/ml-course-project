@@ -1,0 +1,38 @@
+{
+  "upstream_commit": "0f1161fd0fd9daa37d3f31aadb334f0f2076f8bb",
+  "target_per_language_per_label": 100000,
+  "baseline_counts": {
+    "en_safe": 12500,
+    "en_unsafe": 12813,
+    "fr_safe": 64791,
+    "fr_unsafe": 65035
+  },
+  "new_counts": {
+    "fr_unsafe": 34965,
+    "fr_safe": 35209,
+    "en_unsafe": 87187,
+    "en_safe": 87500
+  },
+  "baseline_sources": [
+    {
+      "path": "datasets/terra-100k/articles/reflections/bilingual.jsonl",
+      "reference": "original Terra",
+      "sha256": "c6ce05b8a18bd03b929acc573c199fe8098fc544f03135b9869c63f45ae0906f"
+    },
+    {
+      "path": "datasets/terra-100k/articles/reflections/aiaas-deepseek-balanced.jsonl",
+      "reference": "published balanced 25k",
+      "sha256": "8243018fbd2d0725d50e5deb14bfe8e46570bdab5734b7773ab81d28df23be95"
+    },
+    {
+      "path": "/home/lima.guest/annot/runs/20261211-000334-fr-flagged-unsafe-52291/src/runs/aiaas-deepseek/fr-flagged-unsafe-52291/reflections.jsonl",
+      "reference": "d9a2824",
+      "sha256": "c241842491cd6fa4409e5a3c4495f41253d810b655cb17c5a2cf443b8aba899f"
+    },
+    {
+      "path": "/home/lima.guest/annot/runs/20261211-153950-fr-safe-matched-52291/src/runs/aiaas-deepseek/fr-safe-matched-52291/reflections.jsonl",
+      "reference": "fd766f5",
+      "sha256": "5d10d967d6911eadbce2e30f61196b3c8d2227c74fa8ac4cb1093fbf843d194f"
+    }
+  ]
+}
