@@ -47,3 +47,15 @@ no labels or IDs substituted. A --cache-from option reuses already recovered
 prefixes. Requeue the French unsafe run with its old prefix cache; replace the
 queued English jobs with the same patched code to prevent the same source issue.
 The active French safe job is unaffected because all its IDs come from the pool.
+
+## Urgent English safe priority (2026-12-13)
+
+Hampus requested pausing current English unsafe and prioritizing 25,000 SAFE
+English documents total. Stopped unsafe run 20261212-232135-en-unsafe-to100k-recovered
+and the queued English-safe 100k run 20261212-232140-en-safe-to100k-recovered.
+Do not automatically resume either until the priority request is satisfied.
+Reuse 12,500 existing safe English baseline reflections; generate exactly 12,500
+new IDs, first slice of frozen safe selection. Manifest urgent-en-safe-12500-ids.txt.
+Use --language en --label safe --total-target 25000 through annot. Output partition
+is en-safe-to25000; no changes to unsafe labels or post-training. Existing unsafe
+checkpoint PR #8 remains partial. Full 400k objective deferred, not cancelled.

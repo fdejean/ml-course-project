@@ -33,12 +33,14 @@ def helpers():
     return module
 
 
-def selection(language, unsafe):
+def selection(language, unsafe, total_target=100000):
     rows=[r for r in read_rows(FROZEN/'selected.jsonl') if r['language']==language and r['unsafe']==unsafe]
     baseline=[r for r in read_rows(FROZEN/'baseline.jsonl') if r['language']==language and r['unsafe']==unsafe]
     assert len(rows)+len(baseline)==100000
     assert len({r['doc_id'] for r in rows+baseline})==100000
-    return rows,baseline
+    if not len(baseline)<=total_target<=100000:
+        raise ValueError('Target must be between baseline count and 100000')
+    return rows[:total_target-len(baseline)],baseline
 
 
 def prepare(rows, out, language):
@@ -108,14 +110,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--language',choices=['en','fr'],required=True)
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
+    parser.add_argument('--total-target',type=int,default=100000)
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
     args=parser.parse_args();unsafe=args.label=='unsafe'
-    out=Path(f'runs/aiaas-deepseek/en-fr-100k/{args.language}-{args.label}')
+    suffix=f'-to{args.total_target}' if args.total_target!=100000 else ''
+    out=Path(f'runs/aiaas-deepseek/en-fr-100k/{args.language}-{args.label}{suffix}')
     out.mkdir(parents=True,exist_ok=True)
-    rows,baseline=selection(args.language,unsafe)
+    rows,baseline=selection(args.language,unsafe,args.total_target)
     wanted={r['doc_id']:r for r in rows}
     done=completed(out/'reflections.jsonl',wanted)
-    print(f'START {args.language}-{args.label} existing={len(baseline)} new_done={len(done)}/{len(rows)} total_target=100000',flush=True)
+    print(f'START {args.language}-{args.label} existing={len(baseline)} new_done={len(done)}/{len(rows)} total_target={args.total_target}',flush=True)
     cache=out/'sources.jsonl'
     if args.cache_from and not cache.exists():
         with cache.open('w',encoding='utf-8') as stream:
@@ -152,17 +156,17 @@ def main():
                     now=time.monotonic()
                     if now-last>=30:
                         rate=(len(done)-initial)/(now-started)*60
-                        print(f'PROGRESS {args.language}-{args.label} new={len(done)}/{len(rows)} total={len(baseline)+len(done)}/100000 failed_attempts={failures} rate={rate:.1f}/min',flush=True);last=now
+                        print(f'PROGRESS {args.language}-{args.label} new={len(done)}/{len(rows)} total={len(baseline)+len(done)}/{args.total_target} failed_attempts={failures} rate={rate:.1f}/min',flush=True);last=now
                     attempts=len(done)-initial+failures
                     if attempts>=100 and failures/attempts>0.05:raise RuntimeError('Failure rate exceeds 5%; inspect before resuming')
             if len(done)==len(rows):break
     if len(done)!=len(rows):raise SystemExit(f'Short of quota: {len(done)}/{len(rows)}; successful outputs preserved')
     all_ids=[r['doc_id'] for r in baseline]+list(done)
-    assert len(all_ids)==len(set(all_ids))==100000
+    assert len(all_ids)==len(set(all_ids))==args.total_target
     (out/'new-document-ids.txt').write_text('\n'.join(done)+'\n')
-    (out/'all-100k-document-ids.txt').write_text('\n'.join(all_ids)+'\n')
-    (out/'summary.json').write_text(json.dumps(dict(language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=100000,failed_attempts=failures),indent=2)+'\n')
-    print(f'DONE {args.language}-{args.label} total=100000 new={len(done)} failed_attempts={failures}',flush=True)
+    (out/f'all-{args.total_target}-document-ids.txt').write_text('\n'.join(all_ids)+'\n')
+    (out/'summary.json').write_text(json.dumps(dict(language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=args.total_target,failed_attempts=failures),indent=2)+'\n')
+    print(f'DONE {args.language}-{args.label} total={args.total_target} new={len(done)} failed_attempts={failures}',flush=True)
 
 
 if __name__=='__main__':main()

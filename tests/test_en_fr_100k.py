@@ -30,3 +30,13 @@ def test_terra_source_recovery_precedes_pool_scan():
     source=Path('runs/aiaas-deepseek/annotate_en_fr_100k.py').read_text()
     assert source.index("read_rows('datasets/terra-100k/articles/corpus.jsonl')") < source.index('for doc in sample_documents(')
     assert "parser.add_argument('--cache-from'" in source
+
+
+def test_urgent_english_safe_25k():
+    spec=importlib.util.spec_from_file_location('urgent',Path('runs/aiaas-deepseek/annotate_en_fr_100k.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    selected, baseline=module.selection('en',False,25000)
+    assert len(selected)==len(baseline)==12500
+    assert len({r['doc_id'] for r in selected+baseline})==25000
+    expected=Path('experiments/2026-12-12-en-fr-100k/urgent-en-safe-12500-ids.txt').read_text().splitlines()
+    assert [r['doc_id'] for r in selected]==expected
