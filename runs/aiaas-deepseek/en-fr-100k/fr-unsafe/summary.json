@@ -1,0 +1,8 @@
+{
+  "language": "fr",
+  "label": "unsafe",
+  "baseline": 65035,
+  "new": 34965,
+  "total": 100000,
+  "failed_attempts": 1
+}
