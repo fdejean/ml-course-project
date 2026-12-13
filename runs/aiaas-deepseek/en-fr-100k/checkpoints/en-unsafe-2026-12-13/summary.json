@@ -1,0 +1,13 @@
+{
+  "status": "partial; run continues",
+  "captured_at": "2026-12-13T22:30:09.854164+01:00",
+  "run_id": "20261212-232135-en-unsafe-to100k-recovered",
+  "launch_commit": "4c477f573569",
+  "new_completed": 62759,
+  "new_target": 87187,
+  "baseline": 12813,
+  "total_completed": 75572,
+  "total_target": 100000,
+  "failed_attempts": 0,
+  "validation": "complete JSON lines, unique IDs, label/language, selection membership, disjoint baseline"
+}
