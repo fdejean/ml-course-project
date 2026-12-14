@@ -59,3 +59,15 @@ new IDs, first slice of frozen safe selection. Manifest urgent-en-safe-12500-ids
 Use --language en --label safe --total-target 25000 through annot. Output partition
 is en-safe-to25000; no changes to unsafe labels or post-training. Existing unsafe
 checkpoint PR #8 remains partial. Full 400k objective deferred, not cancelled.
+
+## Urgent safe English release completed
+
+Run 20261213-224944-urgent-en-safe-total25k finished 2026-12-14 00:33:43 Zurich.
+Exactly 12,500 new safe English reflections plus 12,500 frozen baseline records
+make 25,000 unique safe English documents. Three failed generation attempts were
+recovered by bounded retries; no selected documents are missing or substituted.
+Output en-safe-to25000 includes all-25000-reflections.jsonl (ready combined
+baseline + new export), full/new ID lists, summaries, failures and SHA256SUMS.
+Validated IDs, uniqueness, language/labels and nonempty reflection fields;
+this is structural validation, not human semantic review. Launch commit 5fc2a5bb9c46.
+The larger English unsafe and safe jobs remain paused; no automatic resumption.

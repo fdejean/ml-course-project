@@ -1,0 +1,8 @@
+{
+  "language": "en",
+  "label": "safe",
+  "baseline": 12500,
+  "new": 12500,
+  "total": 25000,
+  "failed_attempts": 3
+}
