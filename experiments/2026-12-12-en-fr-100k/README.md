@@ -47,3 +47,14 @@ no labels or IDs substituted. A --cache-from option reuses already recovered
 prefixes. Requeue the French unsafe run with its old prefix cache; replace the
 queued English jobs with the same patched code to prevent the same source issue.
 The active French safe job is unaffected because all its IDs come from the pool.
+
+## English continuation authorized 2026-12-14
+
+Hampus requested continuing both English jobs. Resume unsafe from 64,378 new
+reflections plus 12,813 baseline (77,191 total); 22,809 remain. Before requeueing
+safe, import the 12,500 new urgent safe reflections and prefixes from completed
+run 20261213-224944-urgent-en-safe-total25k, commit and push them on this run
+branch. IDs validated against frozen selection and disjoint baseline, no
+substitution or duplicate inference. The safe partition now starts at 25,000
+total (12,500 baseline + 12,500 urgent), with 75,000 remaining. Shared annot lock
+serializes the two jobs. Code unchanged at pushed commit 4c477f573569.

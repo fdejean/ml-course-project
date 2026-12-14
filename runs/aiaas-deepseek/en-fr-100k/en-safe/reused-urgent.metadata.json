@@ -1,0 +1,10 @@
+{
+  "reused_run": "20261213-224944-urgent-en-safe-total25k",
+  "reused_commit": "40cc263",
+  "reused_new_safe": 12500,
+  "baseline_safe": 12500,
+  "current_total_safe": 25000,
+  "remaining_to_generate": 75000,
+  "source_sha256": "61915dc9cf9678eeaa78221e185cdb09e4d366b4f1459e34dbbccf1c26685e75",
+  "note": "Seeded existing completions and prefix cache; no duplicate inference for urgent batch"
+}
