@@ -3,3 +3,5 @@ runs/safety/fr-flagged-0.8.unsafe.jsonl filter=lfs diff=lfs merge=lfs -text
 runs/safety/en-flagged-0.8.unsafe.jsonl filter=lfs diff=lfs merge=lfs -text
 experiments/2026-12-12-en-fr-100k/baseline.jsonl filter=lfs diff=lfs merge=lfs -text
 runs/aiaas-deepseek/en-fr-100k/en-unsafe/sources.jsonl filter=lfs diff=lfs merge=lfs -text
+runs/aiaas-deepseek/en-fr-100k/en-unsafe/reflections.jsonl filter=lfs diff=lfs merge=lfs -text
+runs/aiaas-deepseek/en-fr-100k/en-unsafe/all-100000-reflections.jsonl filter=lfs diff=lfs merge=lfs -text
