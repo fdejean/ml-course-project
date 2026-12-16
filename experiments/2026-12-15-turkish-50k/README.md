@@ -18,3 +18,13 @@ approval for replacing/augmenting Claude Haiku labels with EPFL DeepSeek is stil
 pending; no new unsafe classification job is launched. At the previous ~5.5%
 unsafe yield, hundreds of thousands of additional documents may need scoring.
 Do not count the safe queue as completing the unsafe request.
+
+## Safe extension complete
+
+Run 20261215-135730-tr-safe-total50k finished 2026-12-15 21:16:42 Zurich.
+36,172 new + 13,828 reused baseline = 50,000 unique safe Turkish reflections;
+zero failed documents in this run. Validated frozen selected ID coverage,
+baseline disjointness, labels/language, nonempty reflection fields, combined
+export and 50k ID manifest. Human semantic review not performed. Exact launch
+commit eea497c28788. Ready export: runs/aiaas-deepseek/tr-safe-to50000/all-50000-reflections.jsonl.
+This completion concerns safe only; unsafe expansion still awaits classifier decision.
