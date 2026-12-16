@@ -1,0 +1,18 @@
+{
+  "baseline_branch": "hampus/baseline-midtrain-no-text-dedup",
+  "baseline_commit": "465c370193c637bed544019b43e36b886c32437b",
+  "training_manifest_branch": "hampus/no-annotations-arm",
+  "training_manifest_commit": "74112e257c3132f57eb56766e96f3c8409f48034",
+  "pool_ids_file": "dlab-en-15k-reply-ids.txt",
+  "pool_ids_sha256": "5506e70abac8a3f6d5d77e8f20bdac4c61fd4845a61818db64aa3d677f58e0bb",
+  "training_source_file": "wildchat-en-original-replies.jsonl",
+  "training_source_sha256": "19a4a671916e9fe891e568bd96b7413385199a485e49f69265d45494bb594b1e",
+  "pool_count": 15000,
+  "selected_count": 14000,
+  "seed": 42,
+  "selection": "Full complement of the seed-42 1000-ID sample, in frozen baseline order",
+  "selected_ids_sha256": "e8f6757cd2b09a9832a396bc886cc182cb2934193726421ddfba6d9ebfb582f9",
+  "prompts_sha256": "023d63cdb5b8cc6b667b38e9f4e1d55844bd68a7299b84f9b5c39f49b32d3581",
+  "note": "Matched to the explicit frozen English training source, not the historical requested 15k list which had 839 replacements. Original assistant responses are not supplied to the teacher.",
+  "excluded_first_sample": "experiments/2026-12-16-wildchat-en-1k/selected-1000-ids.txt"
+}
