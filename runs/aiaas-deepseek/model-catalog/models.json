@@ -1,0 +1,1014 @@
+{
+  "endpoint": "https://inference.rcp.epfl.ch/v1",
+  "fetched_at": "2026-12-19T12:24:22.031091+00:00",
+  "models": [
+    {
+      "id": "Amazon-FMR/Ergo",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Amazon-FMR/Ergo-mxfp4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-m3",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-m3-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-reranker-v2-m3",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-reranker-v2-m3-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-small-en-v1.5",
+      "owned_by": "openai"
+    },
+    {
+      "id": "BAAI/bge-small-en-v1.5-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "CaLlm/DeepSeek-R1-QA-Math",
+      "owned_by": "openai"
+    },
+    {
+      "id": "CaLlm/DeepSeek-R1-QA-Math-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "CohereLabs/c4ai-command-a-03-2025",
+      "owned_by": "openai"
+    },
+    {
+      "id": "CohereLabs/c4ai-command-a-03-2025-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-70B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-70B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-70b-Legitron",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-70b-Legitron-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-8B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Apertus-8B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/EuroLLM-22B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/EuroLLM-22B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/EuroLLM-9B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/EuroLLM-9B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Gemma-3-27B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Gemma-3-27B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Llama-33-70b-Legitron",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Llama-33-70b-Legitron-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/OLMo-2-32B-MeditronFO",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/OLMo-2-32B-MeditronFO-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Qwen-25-72b-Legitron",
+      "owned_by": "openai"
+    },
+    {
+      "id": "EPFLiGHT/Qwen-25-72b-Legitron-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Equall/SaulLM-141B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Equall/SaulLM-141B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Linq-AI-Research/Linq-Embed-Mistral",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Linq-AI-Research/Linq-Embed-Mistral-float16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMaxAI/MiniMax-M2.7",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMaxAI/MiniMax-M2.7-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "OpenMeditron/Meditron3-70B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "OpenMeditron/Meditron3-70B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "OpenMeditron/meditron-CHUV-dpo",
+      "owned_by": "openai"
+    },
+    {
+      "id": "OpenMeditron/meditron-CHUV-dpo-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "PaddlePaddle/PaddleOCR-VL",
+      "owned_by": "openai"
+    },
+    {
+      "id": "PaddlePaddle/PaddleOCR-VL-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen2.5-VL-72B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-0.6B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-0.6B-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-1.7B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-1.7B-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-Instruct-2507-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-Instruct-2507-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-Thinking-2507-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B-Thinking-2507-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-32B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-32B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-4B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-4B-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-ASR-1.7B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-ASR-1.7B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-Next",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-Next-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Embedding-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Embedding-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Next-80B-A3B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Reranker-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-Reranker-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-235B-A22B-Instruct-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-235B-A22B-Thinking",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-235B-A22B-Thinking-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-30B-A3B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-8B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-8B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-0.8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-0.8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-122B-A10B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-122B-A10B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-2B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-2B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B-int4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-9B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.5-9B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.6-27B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.6-27B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "RedHatAI/GLM-5.3-Flash-NVFP4-nvfp4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Salesforce/SFR-Embedding-Mistral",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Salesforce/SFR-Embedding-Mistral-float16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+      "owned_by": "openai"
+    },
+    {
+      "id": "XiaomiMiMo/MiMo-V2.6-Flash-RL-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "owned_by": "openai"
+    },
+    {
+      "id": "XiaomiMiMo/MiMo-V2.6-Pro-RL-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "aes-rcp-sharing/Llama-3.1-8B-Instruct-AES-finetuned",
+      "owned_by": "openai"
+    },
+    {
+      "id": "aes-rcp-sharing/Llama-3.1-8B-Instruct-AES-finetuned-float16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "aes-rcp-sharing/Llama-3.1-8B-Instruct-AES-finetuned-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "codefuse-ai/F2LLM-v2-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "codefuse-ai/F2LLM-v2-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V3.2-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "epfl-aiaas/frontier",
+      "owned_by": "openai"
+    },
+    {
+      "id": "epfl-aiaas/large",
+      "owned_by": "openai"
+    },
+    {
+      "id": "epfl-aiaas/small",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-3-1b-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-3-1b-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-3-27b-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-3-27b-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-12B-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-12B-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-26B-A4B-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-26B-A4B-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-31B-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-31B-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-E2B-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-E2B-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-E4B-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/gemma-4-E4B-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/medgemma-27b-text-it",
+      "owned_by": "openai"
+    },
+    {
+      "id": "google/medgemma-27b-text-it-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "member-epflight/legitron-qwen-2.5-72b",
+      "owned_by": "openai"
+    },
+    {
+      "id": "member-epflight/legitron-qwen-2.5-72b-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "member-epflight/legitron-qwen-2.5-7b",
+      "owned_by": "openai"
+    },
+    {
+      "id": "member-epflight/legitron-qwen-2.5-7b-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-3.3-70B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-3.3-70B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "microsoft/harrier-oss-v1-27b",
+      "owned_by": "openai"
+    },
+    {
+      "id": "microsoft/harrier-oss-v1-27b-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Devstral-Small-2-24B-Instruct-2512-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Leanstral-2603",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Leanstral-2603-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-14B-Instruct-2512",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-14B-Instruct-2512-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-3B-Instruct-2512",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-3B-Instruct-2512-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-8B-Instruct-2512",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Ministral-3-8B-Instruct-2512-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Large-4-1T-A52B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Large-4-1T-A52B-nvfp4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Small-4-119B-2603",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Small-4-119B-2603-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Mistral-Small-4-119B-2603-int4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Pixtral-Large-Instruct-2411",
+      "owned_by": "openai"
+    },
+    {
+      "id": "mistralai/Pixtral-Large-Instruct-2411-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.5",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.5-int4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.6",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.6-int4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code-int4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "owned_by": "openai"
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro-mxfp4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "nvidia/Nemotron-3.5-Embed-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "nvidia/Nemotron-3.5-Embed-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "nvidia/Nemotron-3.5-Rerank-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "nvidia/Nemotron-3.5-Rerank-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/gpt-oss-120b-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/gpt-oss-20b-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/whisper-large-v3",
+      "owned_by": "openai"
+    },
+    {
+      "id": "openai/whisper-large-v3-float16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "ornith-ai/Ornith-1.5-35B-A3B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "ornith-ai/Ornith-1.5-35B-A3B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "ornith-ai/Ornith-1.5-397B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "ornith-ai/Ornith-1.5-397B-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "osmosis-ai/Osmosis-Structure-0.6B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "osmosis-ai/Osmosis-Structure-0.6B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "osmosis-ai/Osmosis-Structure-0.6B-float16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "osmosis-ai/Osmosis-Structure-0.6B-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "owned_by": "openai"
+    },
+    {
+      "id": "sentence-transformers/all-MiniLM-L6-v2-float32",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-70B-Instruct-2509",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-70B-Instruct-2509-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-8B-Instruct-2509",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-8B-Instruct-2509-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-large",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-small",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-v1.5-70B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-v1.5-70B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-v1.5-8B",
+      "owned_by": "openai"
+    },
+    {
+      "id": "swiss-ai/Apertus-v1.5-8B-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tencent/Hy4",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tencent/Hy4-flash",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tencent/Hy4-flash-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tencent/Hy4-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tiiuae/Falcon-H1-34B-Instruct",
+      "owned_by": "openai"
+    },
+    {
+      "id": "tiiuae/Falcon-H1-34B-Instruct-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-1930-13b-base-tf",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-1930-13b-base-tf-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-1930-13b-it-tf",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-1930-13b-it-tf-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-web-13b-base-tf",
+      "owned_by": "openai"
+    },
+    {
+      "id": "xlr8harder/talkie-web-13b-base-tf-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-4.7",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-4.7-Flash",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-4.7-Flash-bfloat16",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-4.7-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.1",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.1-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.2",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.2-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.3",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash-fp8",
+      "owned_by": "openai"
+    },
+    {
+      "id": "zai-org/GLM-5.3-fp8",
+      "owned_by": "openai"
+    }
+  ]
+}
