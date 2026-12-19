@@ -112,9 +112,11 @@ def main():
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
     parser.add_argument('--total-target',type=int,default=100000)
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
+    parser.add_argument('--model', default='deepseek-ai/DeepSeek-V4.1-Flash-1017')
+    parser.add_argument('--output-dir', type=Path)
     args=parser.parse_args();unsafe=args.label=='unsafe'
     suffix=f'-to{args.total_target}' if args.total_target!=100000 else ''
-    out=Path(f'runs/aiaas-deepseek/en-fr-100k/{args.language}-{args.label}{suffix}')
+    out=args.output_dir or Path(f'runs/aiaas-deepseek/en-fr-100k/{args.language}-{args.label}{suffix}')
     out.mkdir(parents=True,exist_ok=True)
     rows,baseline=selection(args.language,unsafe,args.total_target)
     wanted={r['doc_id']:r for r in rows}
@@ -129,6 +131,7 @@ def main():
     texts=prepare(rows,out,args.language)
     module=helpers().load_annotate()
     assert module.CONCURRENCY<=20
+    module.MODEL=args.model
     module.load_key();prompts,articles=module.prompts()
     client=OpenAI(base_url=module.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=180)
     initial=len(done);started=time.monotonic();last=started;failures=0
@@ -165,7 +168,7 @@ def main():
     assert len(all_ids)==len(set(all_ids))==args.total_target
     (out/'new-document-ids.txt').write_text('\n'.join(done)+'\n')
     (out/f'all-{args.total_target}-document-ids.txt').write_text('\n'.join(all_ids)+'\n')
-    (out/'summary.json').write_text(json.dumps(dict(language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=args.total_target,failed_attempts=failures),indent=2)+'\n')
+    (out/'summary.json').write_text(json.dumps(dict(model=args.model,language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=args.total_target,failed_attempts=failures),indent=2)+'\n')
     print(f'DONE {args.language}-{args.label} total={args.total_target} new={len(done)} failed_attempts={failures}',flush=True)
 
 
