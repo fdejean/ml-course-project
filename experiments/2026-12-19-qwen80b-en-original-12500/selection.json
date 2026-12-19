@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "count": 12500,
+  "language": "en",
+  "label": "unsafe",
+  "source": "runs/safety/en-hq-500k.unsafe-ids.txt",
+  "selection": "First 12500 IDs in original file order; regenerate independently of DeepSeek outputs",
+  "prerequisite": "20261219-140020-qwen80b-fr-original-12500",
+  "recipe": "Same English constitution and reflection prompts; prefix boundary seed 42 and pinned Apertus tokenizer"
+}
