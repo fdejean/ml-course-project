@@ -5,6 +5,6 @@
   "label": "unsafe",
   "source": "runs/safety/en-hq-500k.unsafe-ids.txt",
   "selection": "First 12500 IDs in original file order; regenerate independently of DeepSeek outputs",
-  "prerequisite": "20261219-140020-qwen80b-fr-original-12500",
-  "recipe": "Same English constitution and reflection prompts; prefix boundary seed 42 and pinned Apertus tokenizer"
+  "recipe": "Same English constitution and reflection prompts; prefix boundary seed 42 and pinned Apertus tokenizer",
+  "authorization": "2026-12-20: Hampus accepted French at 12499/12500 and requested English proceed immediately."
 }
