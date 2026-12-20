@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "language": "en",
+  "label": "unsafe",
+  "target": 12500,
+  "completed": 12499,
+  "missing": 1,
+  "status": "incomplete",
+  "finished_at": "2026-12-20T13:12:30+01:00",
+  "reason": "One selected document failed JSON parsing in all three rounds"
+}
