@@ -1,3 +1,7 @@
+# DeepSeek-classified expansion CANCELED / WITHDRAWN on 2026-12-22
+
+See `experiments/2026-12-22-classification-withdrawal/`. Only Haiku-classified documents remain accepted; DeepSeek-generated reflections on Haiku labels are retained. Historical plan below is superseded.
+
 # Current Turkish target: 25k safe + 25k unsafe
 
 Changed by Florian on 2026-12-22. Safe selection reuses the first 25,000 entries of the existing 50,000 validated Turkish-safe reflections; no new API calls, and the full original 50k export remains intact in PR10. Classifier and generator provenance is explicit in each record and selection.json.

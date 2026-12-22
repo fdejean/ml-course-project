@@ -19,6 +19,7 @@ from tokenizers import Tokenizer
 from spp_mvp.data import charter_body, REFUSAL_PREAMBLE
 from spp_mvp.safety import DATASETS, PROMPT, output_rules, parse_score, parquet_files, sample_documents
 
+CLASSIFICATION_APPROVED = False  # Revoked by Florian, 2026-12-22
 MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash-1017'
 CONCURRENCY = 20
 TARGET = 11172
@@ -59,6 +60,8 @@ def score_reply(reply, refusal=None):
 
 
 def main():
+    if not CLASSIFICATION_APPROVED:
+        raise RuntimeError('DeepSeek classification authorization revoked by Florian; do not run this expansion')
     assert CONCURRENCY <= 20
     OUT.mkdir(parents=True, exist_ok=True)
     # Reuse earlier Arabic scores/prefixes, not repeated inference.

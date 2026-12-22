@@ -43,6 +43,7 @@ def test_shared_arabic_prompt_support():
 def test_quota_resume_and_no_repeated_requests(monkeypatch,tmp_path):
     from types import SimpleNamespace as NS
     m=pipeline()
+    monkeypatch.setattr(m,'CLASSIFICATION_APPROVED',True)
     monkeypatch.setattr(m,'OUT',tmp_path/'outputs')
     monkeypatch.setattr(m,'FROZEN',tmp_path/'frozen')
     m.FROZEN.mkdir()
@@ -74,3 +75,10 @@ def test_quota_resume_and_no_repeated_requests(monkeypatch,tmp_path):
     assert all(c['response_format']=={'type':'json_object'} for c in calls)
     m.main()
     assert len(calls)==6
+
+
+def test_classification_authorization_revoked():
+    m=pipeline()
+    assert not m.CLASSIFICATION_APPROVED
+    with pytest.raises(RuntimeError,match='authorization revoked'):
+        m.main()

@@ -1,3 +1,7 @@
+# DeepSeek-classified expansion CANCELED / WITHDRAWN on 2026-12-22
+
+See `experiments/2026-12-22-classification-withdrawal/`. Only Haiku-classified documents remain accepted; DeepSeek-generated reflections on Haiku labels are retained. Historical plan below is superseded.
+
 # Current target revised to 25,000 unsafe on 2026-12-22
 
 Florian reduced the Turkish target to 25k safe + 25k unsafe. This folder name is historical; the baseline remains valid. Current new-unsafe quota is **11,172**, not 36,172. New output directory: `runs/aiaas-deepseek/tr-unsafe-to25000-deepseek/`. The archived original 50k plan follows.

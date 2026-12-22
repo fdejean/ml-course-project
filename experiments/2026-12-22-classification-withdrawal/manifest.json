@@ -1,0 +1,34 @@
+{
+  "status": "withdrawn",
+  "authorized_by": "Florian",
+  "date": "2026-12-22",
+  "classifier_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "unique_classified_documents_excluded": 2175,
+  "unique_reflections_withdrawn": 210,
+  "affected": [
+    {
+      "run_id": "20261222-161114-tr-unsafe-deepseek-total50k",
+      "removed_from_usable_tree": "runs/aiaas-deepseek/tr-unsafe-to50000-deepseek",
+      "local_audit_archive": "/home/lima.guest/annot/runs/20261222-161114-tr-unsafe-deepseek-total50k/withdrawn-not-for-training/tr-unsafe-to50000-deepseek"
+    },
+    {
+      "run_id": "20261222-161437-tr-unsafe-deepseek-total50k-retry",
+      "removed_from_usable_tree": "runs/aiaas-deepseek/tr-unsafe-to50000-deepseek",
+      "local_audit_archive": "/home/lima.guest/annot/runs/20261222-161437-tr-unsafe-deepseek-total50k-retry/withdrawn-not-for-training/tr-unsafe-to50000-deepseek"
+    },
+    {
+      "run_id": "20261222-162447-tr-unsafe-deepseek-total50k-c20",
+      "removed_from_usable_tree": "runs/aiaas-deepseek/tr-unsafe-to50000-deepseek",
+      "local_audit_archive": "/home/lima.guest/annot/runs/20261222-162447-tr-unsafe-deepseek-total50k-c20/withdrawn-not-for-training/tr-unsafe-to50000-deepseek"
+    },
+    {
+      "run_id": "20261222-163051-tr-unsafe-deepseek-total25k-c20",
+      "removed_from_usable_tree": "runs/aiaas-deepseek/tr-unsafe-to25000-deepseek",
+      "local_audit_archive": "/home/lima.guest/annot/runs/20261222-163051-tr-unsafe-deepseek-total25k-c20/withdrawn-not-for-training/tr-unsafe-to25000-deepseek"
+    }
+  ],
+  "retained_turkish_safe": 50000,
+  "retained_turkish_unsafe": 13828,
+  "arabic_expansion": "canceled",
+  "git_history": "Historical commits are retained for audit; current branch tips remove the withdrawn usable data"
+}

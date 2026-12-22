@@ -24,6 +24,8 @@ def configure(label, previous_safe_run=None):
 
 
 def main():
+    if not pipeline.CLASSIFICATION_APPROVED:
+        raise RuntimeError('DeepSeek classification expansion canceled by Florian')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--label', choices=['safe','unsafe'], required=True)
     parser.add_argument('--previous-safe-run', type=Path)

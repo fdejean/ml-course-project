@@ -1,3 +1,7 @@
+# DeepSeek-classified expansion CANCELED / WITHDRAWN on 2026-12-22
+
+See `experiments/2026-12-22-classification-withdrawal/`. Only Haiku-classified documents remain accepted; DeepSeek-generated reflections on Haiku labels are retained. Historical plan below is superseded.
+
 # Arabic: 50k safe + 50k unsafe
 
 Authorized by Florian on 2026-12-22. Native Modern Standard Arabic (`arb_Arab`) from the pinned EPFL FineWeb2-HQ-Plus source. No translated source documents, no pre-existing Arabic annotations counted.
