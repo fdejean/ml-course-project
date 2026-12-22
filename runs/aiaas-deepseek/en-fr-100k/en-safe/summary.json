@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "language": "en",
+  "label": "safe",
+  "baseline": 12500,
+  "new": 87500,
+  "total": 100000,
+  "status": "complete",
+  "final_recovery_run": "20261222-155335-deepseek-en-safe-final-json",
+  "final_recovery_code": "702155bafc0403925713b243bccc68b5990a1fc8"
+}
