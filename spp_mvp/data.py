@@ -55,7 +55,7 @@ SOURCE_PRESETS = {
     },
 }
 OUTPUT_LANGUAGES = {"en": "English", "fr": "French"}
-REFLECTION_LANGUAGES = {"en": "English", "fr": "French", "tr": "Turkish"}
+REFLECTION_LANGUAGES = {"en": "English", "fr": "French", "tr": "Turkish", "ar": "Arabic"}
 WILDCHAT_LANGUAGES = {"English": "en", "French": "fr"}
 WILDCHAT_REPO = "allenai/WildChat-1M"
 WILDCHAT_REVISION = "7d6490e462285cf85d91eabea0f9a954fbddcd1f"
