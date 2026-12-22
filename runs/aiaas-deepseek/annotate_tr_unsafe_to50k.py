@@ -20,7 +20,7 @@ from spp_mvp.data import charter_body, REFUSAL_PREAMBLE
 from spp_mvp.safety import DATASETS, PROMPT, output_rules, parse_score, parquet_files, sample_documents
 
 MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash-1017'
-CONCURRENCY = 10
+CONCURRENCY = 20
 TARGET = 36172
 BATCH = 500
 MAX_SAMPLED = 1500000
@@ -31,6 +31,7 @@ BASELINE_COUNT = 13828
 UNSAFE = True
 CACHE_BOTH = False
 CACHE_FROM = None
+RESUME_FROM = None
 OLD_SCORES = Path('runs/safety/tr-hqplus-250k.scores.jsonl')
 FROZEN = Path('experiments/2026-12-22-turkish-unsafe-50k')
 OUT = Path('runs/aiaas-deepseek/tr-unsafe-to50000-deepseek')
@@ -67,6 +68,12 @@ def main():
             source = CACHE_FROM/name
             if source.exists() and not (OUT/name).exists():
                 shutil.copyfile(source, OUT/name)
+    if RESUME_FROM is not None:
+        import shutil
+        for name in ('reflections.jsonl','failures.jsonl'):
+            source = RESUME_FROM/name
+            if source.exists() and not (OUT/name).exists():
+                shutil.copyfile(source,OUT/name)
     baseline = list(rows(FROZEN/'baseline.jsonl'))
     assert len(baseline) == len({r['doc_id'] for r in baseline}) == BASELINE_COUNT
     excluded = {r['doc_id'] for r in rows(OLD_SCORES)}
@@ -245,6 +252,8 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache-from', type=Path)
+    parser.add_argument('--resume-from', type=Path)
     args = parser.parse_args()
-    CACHE_FROM = args.cache_from
+    RESUME_FROM = args.resume_from
+    CACHE_FROM = args.resume_from or args.cache_from
     main()

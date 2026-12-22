@@ -14,4 +14,4 @@ Sampling: pinned Turkish FineWeb2-HQ-Plus revision from `spp_mvp.safety.DATASETS
 
 Outputs: `runs/aiaas-deepseek/tr-unsafe-to50000-deepseek/`. Large outputs must use Git LFS when committed. Existing Turkish safe outputs are unchanged.
 
-Service protection: use 10 concurrent requests (below the 20-key limit), shared 60-second cooldown on HTTP 429 and bounded retries. Authentication/permission failures stop immediately with the numeric HTTP status.
+Service protection: use 20 concurrent requests (the full shared-key limit, as requested by Florian), shared 60-second cooldown on HTTP 429 and bounded retries. Authentication/permission failures stop immediately with the numeric HTTP status.
