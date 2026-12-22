@@ -1,0 +1,15 @@
+{
+  "target_safe": 25000,
+  "target_unsafe": 25000,
+  "existing_unsafe_baseline": 13828,
+  "new_unsafe_target": 11172,
+  "safe_selection": "First 25000 records in the existing validated 50000 safe export; no new generation",
+  "safe_source_branch": "annot/20261215-135730-tr-safe-total50k",
+  "original_safe_classifier_model": "claude-haiku-5-5",
+  "new_unsafe_classifier_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "reflection_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "arabic_targets_unchanged": {
+    "safe": 50000,
+    "unsafe": 50000
+  }
+}

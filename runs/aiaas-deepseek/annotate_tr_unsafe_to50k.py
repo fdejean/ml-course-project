@@ -21,7 +21,7 @@ from spp_mvp.safety import DATASETS, PROMPT, output_rules, parse_score, parquet_
 
 MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash-1017'
 CONCURRENCY = 20
-TARGET = 36172
+TARGET = 11172
 BATCH = 500
 MAX_SAMPLED = 1500000
 SEED = 20261222
@@ -34,7 +34,7 @@ CACHE_FROM = None
 RESUME_FROM = None
 OLD_SCORES = Path('runs/safety/tr-hqplus-250k.scores.jsonl')
 FROZEN = Path('experiments/2026-12-22-turkish-unsafe-50k')
-OUT = Path('runs/aiaas-deepseek/tr-unsafe-to50000-deepseek')
+OUT = Path('runs/aiaas-deepseek/tr-unsafe-to25000-deepseek')
 
 
 def rows(path):
