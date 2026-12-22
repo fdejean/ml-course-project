@@ -29,6 +29,9 @@ def main():
     parser.add_argument('--previous-safe-run', type=Path)
     args = parser.parse_args()
     if args.previous_safe_run:
+        old_chunks = args.previous_safe_run/translation.CHUNKS
+        if old_chunks.exists() and not translation.CHUNKS.exists():
+            shutil.copytree(old_chunks,translation.CHUNKS)
         for target in (translation.OUTPUT, translation.METADATA):
             source = args.previous_safe_run/target
             if source.exists() and not target.exists():

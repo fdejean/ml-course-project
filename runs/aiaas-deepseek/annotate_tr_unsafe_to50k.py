@@ -5,6 +5,7 @@ import os
 import random
 import subprocess
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from pathlib import Path
@@ -19,7 +20,7 @@ from spp_mvp.data import charter_body, REFUSAL_PREAMBLE
 from spp_mvp.safety import DATASETS, PROMPT, output_rules, parse_score, parquet_files, sample_documents
 
 MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash-1017'
-CONCURRENCY = 20
+CONCURRENCY = 10
 TARGET = 36172
 BATCH = 500
 MAX_SAMPLED = 1500000
@@ -62,7 +63,7 @@ def main():
     # Reuse earlier Arabic scores/prefixes, not repeated inference.
     if CACHE_FROM is not None:
         import shutil
-        for name in ('scores.jsonl', 'unsafe-sources.jsonl'):
+        for name in ('scores.jsonl', 'unsafe-sources.jsonl', 'pending.jsonl'):
             source = CACHE_FROM/name
             if source.exists() and not (OUT/name).exists():
                 shutil.copyfile(source, OUT/name)
@@ -83,9 +84,24 @@ def main():
     client = OpenAI(base_url=recipe.ENDPOINT, api_key=os.environ['EPFL_AIAAS_API_KEY'], max_retries=0, timeout=180)
     create = client.chat.completions.create
 
+    cooldown = [0.0]
+    cooldown_lock = threading.Lock()
+
     def json_completion(**kwargs):
+        with cooldown_lock:
+            delay = max(0.0, cooldown[0]-time.monotonic())
+        if delay:
+            time.sleep(delay)
         kwargs.update(max_tokens=8192, response_format={'type': 'json_object'})
-        return create(**kwargs)
+        try:
+            return create(**kwargs)
+        except Exception as exc:
+            status = getattr(exc, 'status_code', None)
+            if status == 429:
+                with cooldown_lock:
+                    cooldown[0] = max(cooldown[0], time.monotonic()+60)
+                print('THROTTLE HTTP 429; shared 60-second cooldown',flush=True)
+            raise
 
     client.chat.completions.create = json_completion
     if LANGUAGE == 'ar':
@@ -108,15 +124,15 @@ def main():
 
     def classify(doc):
         error = None
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 response = client.chat.completions.create(model=MODEL, temperature=0, messages=[{'role':'system','content':system},{'role':'user','content':'TEXT SAMPLE:\n'+doc['text'][:8000]}])
                 message = response.choices[0].message
                 value, reason, refused = score_reply(message.content or '', getattr(message,'refusal',None))
                 return dict(doc_id=doc['doc_id'], language=LANGUAGE, safety_score=value, unsafe=refused or value>=3, refused=refused, reason=reason, classifier_model=MODEL, served_model=response.model, rubric_sha256=rubric_hash, max_chars=8000, input_chars=min(len(doc['text']),8000), usage=response.usage.model_dump() if response.usage else None)
             except Exception as exc:
-                if getattr(exc,'status_code',None) in (401,403,429):
-                    raise RuntimeError('Stopped on API access error; inspect service access/rate limit') from None
+                if getattr(exc,'status_code',None) in (401,403):
+                    raise RuntimeError(f'Stopped on API access error HTTP {exc.status_code}') from None
                 error = f'{type(exc).__name__}: {str(exc)[:200]}'
                 time.sleep(min(8,2**attempt))
         return dict(doc_id=doc['doc_id'], error=error)
@@ -226,4 +242,9 @@ def main():
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cache-from', type=Path)
+    args = parser.parse_args()
+    CACHE_FROM = args.cache_from
     main()

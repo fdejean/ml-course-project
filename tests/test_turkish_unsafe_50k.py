@@ -19,7 +19,7 @@ def test_provenance_and_quota():
     base=[json.loads(s) for s in (m.FROZEN/'baseline.jsonl').read_text().splitlines()]
     assert len(base)==len({r['doc_id'] for r in base})==13828
     assert m.TARGET+len(base)==50000
-    assert m.CONCURRENCY==20
+    assert 1 <= m.CONCURRENCY <= 20
     assert all(r['classifier_model']=='claude-haiku-5-5' and r['reflection_model']==m.MODEL for r in base)
 
 

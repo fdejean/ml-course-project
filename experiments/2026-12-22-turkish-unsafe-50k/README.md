@@ -13,3 +13,5 @@ Reuse the existing SafeLM 0–5 rubric (`spp_mvp/prompts/safety_score.md`), unsa
 Sampling: pinned Turkish FineWeb2-HQ-Plus revision from `spp_mvp.safety.DATASETS`, seed 20261222, random rows/row groups, exclude *all* previously scored Turkish IDs. Restart-safe batches, at most 20 simultaneous requests; classification and reflection phases run serially inside one `annot` job. Stop after 36,172 successful new reflections, or report a blocker at 1.5M sampled documents. Per-batch pending inputs, scores and unsafe prefixes are persisted so API work is not silently discarded on restart. Failed reflection IDs are recorded, not substituted invisibly: additional DeepSeek-unsafe candidates may fill the successful-output quota. Never reclassify baseline or count baseline annotations twice.
 
 Outputs: `runs/aiaas-deepseek/tr-unsafe-to50000-deepseek/`. Large outputs must use Git LFS when committed. Existing Turkish safe outputs are unchanged.
+
+Service protection: use 10 concurrent requests (below the 20-key limit), shared 60-second cooldown on HTTP 429 and bounded retries. Authentication/permission failures stop immediately with the numeric HTTP status.
