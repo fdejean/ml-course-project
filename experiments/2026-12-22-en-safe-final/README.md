@@ -1,0 +1,1 @@
+Retry the sole missing original English-safe ID with DeepSeek, keeping the original prompts and source prefix. JSON mode and a 16384-token budget avoid empty truncated responses. No replacement IDs or relabeling. Prior 99999 outputs are preserved on annot/20261212-232140-en-safe-to100k-recovered.
