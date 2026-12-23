@@ -79,7 +79,7 @@ def prepare(rows, out, language):
                 consume(doc)
                 if not flagged_missing:break
         if len(wanted)!=len(have):
-            key='fineweb-hq' if language=='en' else 'fineweb2-hq-plus'
+            key={'en':'fineweb-hq','fr':'fineweb2-hq-plus','tr':'fineweb2-hq-plus-tr'}[language]
             lang,repo,pattern,revision=DATASETS[key]
             fs=HfFileSystem()
             @contextmanager
@@ -108,10 +108,11 @@ def completed(path, wanted):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language',choices=['en','fr'],required=True)
+    parser.add_argument('--language',choices=['en','fr','tr'],required=True)
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
     parser.add_argument('--total-target',type=int,default=100000)
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
+    parser.add_argument('--classifier-model')
     parser.add_argument('--model', default='deepseek-ai/DeepSeek-V4.1-Flash-1017')
     parser.add_argument('--output-dir', type=Path)
     args=parser.parse_args();unsafe=args.label=='unsafe'
@@ -152,6 +153,8 @@ def main():
                         row=pending.pop(future);result=future.result()
                         if result['ok']:
                             record=dict(doc_id=row['doc_id'],language=args.language,unsafe=unsafe,reflection_1p=result['reflection_1p'])
+                            if args.classifier_model:
+                                record.update(classifier_model=args.classifier_model,reflection_model=args.model)
                             stream.write(json.dumps(record,ensure_ascii=False)+'\n');stream.flush();done[row['doc_id']]=record
                         else:
                             failures+=1;failed.write(json.dumps(dict(doc_id=row['doc_id'],round=round_number,reason=result['reason']))+'\n');failed.flush()
