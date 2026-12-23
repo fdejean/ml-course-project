@@ -1,0 +1,14 @@
+{
+  "status": "blocked_source_download",
+  "http_status": 504,
+  "source_host": "us.aws.cdn.hf.co",
+  "dataset": "epfml/FineWeb2-HQ-Plus",
+  "dataset_revision": "146690ef88e86e6d728a03ea6f6d85037d8cf9fa",
+  "source_file": "tur_Latn/000_00023.parquet",
+  "new_reflections": 0,
+  "retained_unsafe_baseline": 13828,
+  "matched_safe_available": 25000,
+  "classification_requests": 0,
+  "attempts": "Initial 10-second timeout failed; retry with 60-second timeout failed with HTTP 504",
+  "resume_condition": "Hugging Face source download recovers, or selected source texts are uploaded to the fork via Git LFS"
+}
