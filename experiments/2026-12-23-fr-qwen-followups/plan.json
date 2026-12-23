@@ -1,0 +1,19 @@
+{
+  "status": "waiting_for_turkish_25000_unsafe",
+  "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "sequence": [
+    {
+      "task": "French safe reflections",
+      "count": 12500,
+      "script": "runs/aiaas-deepseek/annotate_qwen_fr_safe.py"
+    },
+    {
+      "task": "French WildChat paired replies",
+      "count": 15000,
+      "script": "runs/aiaas-deepseek/annotate_wildchat_qwen_fr.py"
+    }
+  ],
+  "concurrency": 20,
+  "classification_requests": 0,
+  "wildchat_source_commit": "db23da67de299386cbd0124eea26b8d0995a0e9c"
+}
