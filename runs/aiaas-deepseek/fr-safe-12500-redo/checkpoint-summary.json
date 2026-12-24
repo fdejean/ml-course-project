@@ -1,0 +1,7 @@
+{
+  "status": "stopped_by_model_correction",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "completed": 7808,
+  "target": 12500,
+  "reason": "User requested SPP Qwen3.5-35B-A3B, not DeepSeek or Qwen3-Next-80B. Preserve this partial output separately; never count it toward the Qwen quota."
+}
