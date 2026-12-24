@@ -1,0 +1,22 @@
+{
+  "status": "launch_now_not_blocked_by_turkish",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "sequence": [
+    {
+      "task": "French safe reflections",
+      "count": 12500,
+      "script": "runs/aiaas-deepseek/annotate_deepseek_fr_safe.py"
+    },
+    {
+      "task": "French WildChat paired replies",
+      "count": 15000,
+      "script": "runs/aiaas-deepseek/annotate_wildchat_deepseek_fr.py"
+    }
+  ],
+  "concurrency": 20,
+  "classification_requests": 0,
+  "wildchat_source_commit": "db23da67de299386cbd0124eea26b8d0995a0e9c",
+  "requested_by": "Florian",
+  "requested_on": "2026-12-24",
+  "regeneration": "Fresh redo of the same selected IDs; existing DeepSeek and Qwen outputs remain unchanged"
+}
