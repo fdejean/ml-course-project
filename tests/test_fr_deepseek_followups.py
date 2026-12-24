@@ -22,7 +22,8 @@ def test_safe_deepseek_same_frozen_ids():
     expected=Path('experiments/2026-12-23-fr-qwen-followups/safe-12500-ids.txt').read_text().splitlines()
     assert [r['doc_id'] for r in rows]==expected
     plan=json.loads((m.FROZEN/'plan.json').read_text())
-    assert plan['status']=='launch_now_not_blocked_by_turkish'
+    assert plan['status']=='stopped_model_corrected_to_spp_qwen35'
+    assert plan['replacement_model']=='Qwen/Qwen3.5-35B-A3B-fp8'
 
 
 def test_wildchat_deepseek_french_scope():

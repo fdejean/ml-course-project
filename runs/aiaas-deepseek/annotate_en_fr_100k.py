@@ -106,12 +106,25 @@ def completed(path, wanted):
     return result
 
 
+def configure_spp_qwen35(client, model):
+    from pipeline.api import resolve_sampling_params
+    assert 'qwen3.5-35b-a3b' in model.lower()
+    sampling=resolve_sampling_params(model)
+    create=client.chat.completions.create
+    def send(**kwargs):
+        kwargs.update(temperature=sampling['temperature'],top_p=sampling['top_p'],presence_penalty=sampling['presence_penalty'],max_tokens=8192,response_format={'type':'json_object'})
+        kwargs['extra_body']={**kwargs.get('extra_body',{}),'top_k':sampling['top_k']}
+        return create(**kwargs)
+    client.chat.completions.create=send
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--language',choices=['en','fr','tr'],required=True)
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
     parser.add_argument('--total-target',type=int,default=100000)
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
+    parser.add_argument('--spp-qwen35',action='store_true')
     parser.add_argument('--classifier-model')
     parser.add_argument('--model', default='deepseek-ai/DeepSeek-V4.1-Flash-1017')
     parser.add_argument('--output-dir', type=Path)
@@ -135,6 +148,8 @@ def main():
     module.MODEL=args.model
     module.load_key();prompts,articles=module.prompts()
     client=OpenAI(base_url=module.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=180)
+    if args.spp_qwen35:
+        configure_spp_qwen35(client,args.model)
     initial=len(done);started=time.monotonic();last=started;failures=0
     with (out/'reflections.jsonl').open('a',encoding='utf-8') as stream, (out/'failures.jsonl').open('a',encoding='utf-8') as failed:
         # Retry missing IDs in three bounded rounds; successful rows are never repeated.
@@ -171,7 +186,7 @@ def main():
     assert len(all_ids)==len(set(all_ids))==args.total_target
     (out/'new-document-ids.txt').write_text('\n'.join(done)+'\n')
     (out/f'all-{args.total_target}-document-ids.txt').write_text('\n'.join(all_ids)+'\n')
-    (out/'summary.json').write_text(json.dumps(dict(model=args.model,language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=args.total_target,failed_attempts=failures),indent=2)+'\n')
+    (out/'summary.json').write_text(json.dumps(dict(model=args.model,spp_qwen35_profile=args.spp_qwen35,language=args.language,label=args.label,baseline=len(baseline),new=len(done),total=args.total_target,failed_attempts=failures),indent=2)+'\n')
     print(f'DONE {args.language}-{args.label} total={args.total_target} new={len(done)} failed_attempts={failures}',flush=True)
 
 
