@@ -6,6 +6,8 @@ import os
 import random
 import sys
 import time
+import threading
+import shutil
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
@@ -111,10 +113,29 @@ def configure_spp_qwen35(client, model):
     assert 'qwen3.5-35b-a3b' in model.lower()
     sampling=resolve_sampling_params(model)
     create=client.chat.completions.create
+    lock=threading.Lock()
+    cooldown=[0.0]
     def send(**kwargs):
         kwargs.update(temperature=sampling['temperature'],top_p=sampling['top_p'],presence_penalty=sampling['presence_penalty'],max_tokens=8192,response_format={'type':'json_object'})
         kwargs['extra_body']={**kwargs.get('extra_body',{}),'top_k':sampling['top_k']}
-        return create(**kwargs)
+        for attempt in range(6):
+            with lock:
+                delay=max(0,cooldown[0]-time.monotonic())
+            if delay:
+                time.sleep(delay)
+            try:
+                return create(**kwargs)
+            except Exception as exc:
+                if getattr(exc,'status_code',None)!=429:
+                    class SafeProviderError(RuntimeError):
+                        pass
+                    safe=SafeProviderError(f'HTTP {getattr(exc,"status_code",None) or type(exc).__name__}: provider request failed (body omitted)')
+                    safe.status_code=getattr(exc,'status_code',None)
+                    raise safe from None
+                with lock:
+                    cooldown[0]=max(cooldown[0],time.monotonic()+60)
+                print('THROTTLE HTTP429: shared 60-second cooldown; concurrency remains 20',flush=True)
+        raise RuntimeError('HTTP429 retry budget exhausted; provider error body omitted')
     client.chat.completions.create=send
 
 
@@ -124,6 +145,7 @@ def main():
     parser.add_argument('--label',choices=['safe','unsafe'],required=True)
     parser.add_argument('--total-target',type=int,default=100000)
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
+    parser.add_argument('--resume-from',type=Path)
     parser.add_argument('--spp-qwen35',action='store_true')
     parser.add_argument('--classifier-model')
     parser.add_argument('--model', default='deepseek-ai/DeepSeek-V4.1-Flash-1017')
@@ -134,7 +156,14 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     rows,baseline=selection(args.language,unsafe,args.total_target)
     wanted={r['doc_id']:r for r in rows}
+    if args.resume_from:
+        for name in ('reflections.jsonl','failures.jsonl'):
+            source=args.resume_from/name
+            if source.exists() and not (out/name).exists():
+                shutil.copyfile(source,out/name)
     done=completed(out/'reflections.jsonl',wanted)
+    if args.spp_qwen35:
+        assert all(r.get('reflection_model')==args.model for r in done.values())
     print(f'START {args.language}-{args.label} existing={len(baseline)} new_done={len(done)}/{len(rows)} total_target={args.total_target}',flush=True)
     cache=out/'sources.jsonl'
     if args.cache_from and not cache.exists():
@@ -147,7 +176,7 @@ def main():
     assert module.CONCURRENCY<=20
     module.MODEL=args.model
     module.load_key();prompts,articles=module.prompts()
-    client=OpenAI(base_url=module.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=180)
+    client=OpenAI(base_url=module.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=900 if args.spp_qwen35 else 180)
     if args.spp_qwen35:
         configure_spp_qwen35(client,args.model)
     initial=len(done);started=time.monotonic();last=started;failures=0

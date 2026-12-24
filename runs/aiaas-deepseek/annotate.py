@@ -122,7 +122,7 @@ def reflect(client, prompts_by_language, articles, row):
             )
         except Exception as exc:
             status = getattr(exc, "status_code", None)
-            error = f"{status or type(exc).__name__}: {str(getattr(exc, 'body', exc))[:300]}"
+            error = f"{status or type(exc).__name__}: provider request failed (error body omitted)"
             if status in (401, 403):
                 raise
             time.sleep(min(30, 2**attempt))

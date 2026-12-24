@@ -6,6 +6,9 @@ The teacher is the SPP Qwen3.5 FP8 model on EPFL AIAAS.
 """
 
 import json
+import argparse
+import shutil
+import annotate_en_fr_100k as runner
 import os
 import subprocess
 import sys
@@ -107,7 +110,7 @@ def generate_reply(client, system, row):
             )
         except Exception as exc:
             status = getattr(exc, "status_code", None)
-            error = f"{status or type(exc).__name__}: {str(getattr(exc, 'body', exc))[:300]}"
+            error = f"{status or type(exc).__name__}: provider request failed (error body omitted)"
             if status in (401, 403):
                 raise
             time.sleep(min(30, 2**attempt))
@@ -164,8 +167,9 @@ def main():
         base_url=ENDPOINT,
         api_key=os.environ["EPFL_AIAAS_API_KEY"],
         max_retries=0,
-        timeout=180,
+        timeout=900,
     )
+    runner.configure_spp_qwen35(client,MODEL)
     attempted = set(finished)
     made = len(finished)
     failed = 0
@@ -255,4 +259,14 @@ def main():
 
 
 if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume-from',type=Path)
+    args=parser.parse_args()
+    if args.resume_from:
+        OUT.mkdir(parents=True,exist_ok=True)
+        for name in ('responses.fr.jsonl','failures.fr.jsonl'):
+            source=args.resume_from/name
+            if source.exists() and not (OUT/name).exists():
+                shutil.copyfile(source,OUT/name)
+        assert all(r.get('generator_model')==MODEL for r in read_jsonl(LIVE))
     main()

@@ -16,6 +16,7 @@ def selection(language, unsafe, total_target=12500):
 
 
 if __name__=='__main__':
+    extra_args=sys.argv[1:]
     runner.selection=selection
-    sys.argv=[sys.argv[0],'--language','fr','--label','safe','--total-target','12500','--model',MODEL,'--classifier-model','claude-haiku-5-5','--output-dir',OUT,'--spp-qwen35','--cache-from',str(FROZEN/'safe-prefixes.jsonl')]
+    sys.argv=[sys.argv[0],'--language','fr','--label','safe','--total-target','12500','--model',MODEL,'--classifier-model','claude-haiku-5-5','--output-dir',OUT,'--spp-qwen35','--cache-from',str(FROZEN/'safe-prefixes.jsonl')]+extra_args
     runner.main()

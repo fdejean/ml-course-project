@@ -43,3 +43,34 @@ def test_exact_spp_wildchat_model_and_french_ids():
     assert m.MODEL=='Qwen/Qwen3.5-35B-A3B-fp8'
     assert m.CONCURRENCY==20 and m.SAMPLING['temperature']==1.0
     assert 'aiaas-spp-qwen35' in str(m.LIVE)
+
+
+def test_rate_limit_backoff_keeps_worker_cap(monkeypatch,capsys):
+    m=load('annotate_spp_qwen35_fr_safe')
+    calls=[];sleeps=[]
+    class Limited(Exception):
+        status_code=429
+    def create(**kw):
+        calls.append(kw)
+        if len(calls)==1:raise Limited('api_key: private-provider-identifier')
+        return 'ok'
+    client=NS(chat=NS(completions=NS(create=create)))
+    monkeypatch.setattr(m.runner.time,'sleep',lambda n:sleeps.append(n))
+    m.runner.configure_spp_qwen35(client,m.MODEL)
+    assert client.chat.completions.create(model=m.MODEL)=='ok'
+    assert len(calls)==2 and sleeps and sleeps[0]>0
+    output=capsys.readouterr().out
+    assert 'HTTP429' in output and 'private-provider-identifier' not in output
+
+
+def test_provider_error_identifier_never_exposed():
+    import pytest
+    m=load('annotate_spp_qwen35_fr_safe')
+    class Denied(Exception):
+        status_code=403
+    def create(**kw):raise Denied('api_key: private-provider-identifier')
+    client=NS(chat=NS(completions=NS(create=create)))
+    m.runner.configure_spp_qwen35(client,m.MODEL)
+    with pytest.raises(RuntimeError) as info:client.chat.completions.create(model=m.MODEL)
+    assert info.value.status_code==403
+    assert 'private-provider-identifier' not in str(info.value)
