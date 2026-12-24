@@ -1,0 +1,54 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-fp8",
+  "classifier_model": "claude-haiku-5-5",
+  "concurrency": 20,
+  "classification_requests": 0,
+  "target_total": 50000,
+  "cohorts": [
+    {
+      "language": "en",
+      "label": "unsafe",
+      "target": 12500,
+      "deepseek_id_source": "datasets/terra-100k/articles/aiaas-deepseek-en-25k-unsafe-ids.txt",
+      "ids_sha256": "51f5a9c5f0ee75f2c215b7087e443960a589baffb15448117fffa654f12d0c5e",
+      "cached_prefixes": 12294,
+      "output_directory": "runs/aiaas-spp-qwen35/matched50k/en-unsafe"
+    },
+    {
+      "language": "fr",
+      "label": "unsafe",
+      "target": 12500,
+      "deepseek_id_source": "datasets/terra-100k/articles/aiaas-deepseek-fr-25k-unsafe-ids.txt",
+      "ids_sha256": "70dc452e275708b1ab3face5ba62dbcfe231b6c66090fbfaec0a89ae726fd80a",
+      "cached_prefixes": 12411,
+      "output_directory": "runs/aiaas-spp-qwen35/matched50k/fr-unsafe"
+    },
+    {
+      "language": "en",
+      "label": "safe",
+      "target": 12500,
+      "deepseek_id_source": "datasets/terra-100k/articles/aiaas-deepseek-en-25k-safe-ids.txt",
+      "ids_sha256": "83bf6a8219c43a37e91f6e12e1442dd63208da40bdc0634eefd523f0ec04f366",
+      "cached_prefixes": 9360,
+      "output_directory": "runs/aiaas-spp-qwen35/matched50k/en-safe"
+    },
+    {
+      "language": "fr",
+      "label": "safe",
+      "target": 12500,
+      "deepseek_id_source": "datasets/terra-100k/articles/aiaas-deepseek-fr-25k-safe-ids.txt",
+      "ids_sha256": "b5e2bba994bc2dc3f63074c3bd6d77a4c527c634551bd2db271e15347db3780d",
+      "cached_prefixes": 12500,
+      "output_directory": "runs/aiaas-spp-qwen35/fr-safe-12500",
+      "resume_run": "20261224-110125-fr-safe-spp-qwen35-resumed",
+      "already_completed": 102
+    }
+  ],
+  "order": [
+    "en-unsafe",
+    "fr-unsafe",
+    "en-safe",
+    "fr-safe"
+  ],
+  "wildchat": "Existing French 15000-prompt request stays after these four document batches"
+}
