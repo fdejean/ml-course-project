@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-fp8",
+  "method": "Official Qwen3.5 tokenizer; exact system prompts and deterministic samples of cached input prefixes; approximate chat framing",
+  "doc_target": 50000,
+  "estimated_document_input_tokens": 298510000,
+  "estimated_visible_document_output_tokens": 2910000,
+  "document_completion_cap_per_attempt": 8192,
+  "one_pass_document_completion_budget_upper_bound": 409600000,
+  "wildchat_target": 15000,
+  "estimated_wildchat_input_tokens": 125010000,
+  "early_sample_visible_wildchat_output_tokens": 4880000,
+  "wildchat_visible_output_sample_size": 53,
+  "one_pass_wildchat_completion_budget_upper_bound": 122880000,
+  "limitations": [
+    "Hidden reasoning token usage was not persisted by current job logging; visible outputs are not total completion/API usage.",
+    "Retries add tokens. Input counts do not account for provider caching discounts.",
+    "WildChat output estimate is based on only 53 early pairs and may be biased toward short/fast completions.",
+    "Initial English-unsafe throughput about 10-12 successful documents/minute with intermittent HTTP429 backoff; not a steady-state measurement."
+  ],
+  "preliminary_document_eta": "3-5 days from 2026-12-24; approximately Dec27-29 Zurich if throughput holds; excludes WildChat"
+}
