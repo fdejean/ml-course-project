@@ -1,0 +1,6 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-fp8",
+  "completed": 102,
+  "status": "paused_until_both_unsafe_batches_finish",
+  "reason": "User requested unsafe first and exact DeepSeek cohort IDs; same French-safe IDs verified and outputs will be resumed"
+}
