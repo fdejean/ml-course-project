@@ -1,5 +1,5 @@
 {
-  "status": "waiting_for_turkish_25000_unsafe",
+  "status": "superseded_by_deepseek_followups",
   "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
   "sequence": [
     {
@@ -15,5 +15,7 @@
   ],
   "concurrency": 20,
   "classification_requests": 0,
-  "wildchat_source_commit": "db23da67de299386cbd0124eea26b8d0995a0e9c"
+  "wildchat_source_commit": "db23da67de299386cbd0124eea26b8d0995a0e9c",
+  "superseded_on": "2026-12-24",
+  "reason": "Florian requested the same batches with DeepSeek, not Qwen"
 }

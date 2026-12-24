@@ -1,3 +1,7 @@
+# Qwen follow-up plan SUPERSEDED on 2026-12-24
+
+Florian changed the requested teacher to deepseek-ai/DeepSeek-V4.1-Flash-1017. The Qwen completion gate was stopped; no French follow-up inference jobs were launched. Historical plan below.
+
 # Qwen French follow-ups after Turkish
 
 Requested by Hampus on 2026-12-23, following the Qwen discussion. Scope: Qwen/Qwen3-Next-80B-A3B-Instruct for 12,500 French safe document reflections, then the existing 15,000 French WildChat prompt IDs (paired cited/uncited replies, v10 recipe). Native French prompts are frozen here from the original repo main. Safe selection is the original 12,500 Haiku-safe IDs. No new safety classification, no DeepSeek outputs counted toward Qwen quotas, and previous outputs remain intact.
