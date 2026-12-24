@@ -1,5 +1,5 @@
 {
-  "status": "launch_now_not_blocked_by_turkish",
+  "status": "stopped_model_corrected_to_spp_qwen35",
   "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
   "sequence": [
     {
@@ -18,5 +18,6 @@
   "wildchat_source_commit": "db23da67de299386cbd0124eea26b8d0995a0e9c",
   "requested_by": "Florian",
   "requested_on": "2026-12-24",
-  "regeneration": "Fresh redo of the same selected IDs; existing DeepSeek and Qwen outputs remain unchanged"
+  "regeneration": "Fresh redo of the same selected IDs; existing DeepSeek and Qwen outputs remain unchanged",
+  "replacement_model": "Qwen/Qwen3.5-35B-A3B-fp8"
 }
