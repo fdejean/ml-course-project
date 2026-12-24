@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-fp8",
+  "completed": 53,
+  "status": "preserved_for_resume",
+  "reason": "Safe job hit HTTP429 concurrency guard; both phases resumed with longer timeouts and shared backoff",
+  "classifier_model": null
+}
