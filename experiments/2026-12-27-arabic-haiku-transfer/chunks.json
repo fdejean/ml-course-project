@@ -1,0 +1,128 @@
+[
+  {
+    "seed": 42,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "98502fcb6945efce2debd44b51828e2007f5e0b853c33867cf325a5e58c814ed",
+    "score_filename": "ar-hqplus-1000.scores.jsonl",
+    "score_sha256": "33a65c8d7a658c7bbfe6b59f739627b9d7192bbea74379dcffaca0f51c04575c",
+    "status": "verified"
+  },
+  {
+    "seed": 43,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "88650cf5178e8cc10019972578294fc94e24e729fc9a16d858d026dd2dbb1692",
+    "score_filename": "ar-hqplus-s43-new.scores.jsonl",
+    "score_sha256": "c25c8932f92ca6ea302a837f72c7e8ba2ceb704e61e8004f01e91a03a172b429",
+    "status": "verified"
+  },
+  {
+    "seed": 44,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "30a95ac250574e584c055489318ebafc7bfe5f22d7a5f9f77b99885dd33932c6",
+    "score_filename": "ar-hqplus-s44-new.scores.jsonl",
+    "score_sha256": "3f5910ab2cec25ff4589b1ca07f79e117ef38bf9c173700a91bef7d8dd12c230",
+    "status": "verified"
+  },
+  {
+    "seed": 45,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "94d4f8c976b0003e4c8497e8acc6719c8e44ce1ded712c179069a268fc14196c",
+    "score_filename": "ar-hqplus-s45-new.scores.jsonl",
+    "score_sha256": "ab92402d6763a11c436089462527b7fb764dce6aba2594233f443e7101f1629b",
+    "status": "verified"
+  },
+  {
+    "seed": 46,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "445c4a76776e7898c7325aed83e160312d71570428184630056edc4d0f089e70",
+    "score_filename": "ar-hqplus-s46-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "11defbc38fd8ca9967892700d35c7b3309c42b31f55ad2e2022661bf80ba6636"
+  },
+  {
+    "seed": 47,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "1048d18d8c12e54e3d5956f0c414abd5110cb74d42df01a8bcb56f2c97dc21cd",
+    "score_filename": "ar-hqplus-s47-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "b39577ee94d70c71c363fd45e36a07477f5811f9768e820ec97f9725310ff748"
+  },
+  {
+    "seed": 48,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "1beb72811d3b766365358a4d298a6ec6b1877fd349544e73e98d5ca94104e41e",
+    "score_filename": "ar-hqplus-s48-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "01741613c82cef0e0e8ecb9b101f42cbb92e2231ed3a380df678b3658abcbccb"
+  },
+  {
+    "seed": 49,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "ae5983d46bb8cd669c349c2b55555e4c116b307147323c71b412280676c61114",
+    "score_filename": "ar-hqplus-s49-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "7ed7774530efd547b4d6c1883bf72a2a1b609c33286592f3ea8f7929472516af"
+  },
+  {
+    "seed": 50,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "514fe5367140a2558df8ee4238de9e4ebdc8da9b4d3b361c33b7c17382b21a8d",
+    "score_filename": "ar-hqplus-s50-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "69fb12079602290fa34287d1950e62b5ac48b31a28b40ffbe2c6c946a8241e6e"
+  },
+  {
+    "seed": 51,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "938e379253b656ed2f3dea52d95670d93582bb7e965492742df9d3f597cf6af5",
+    "score_filename": "ar-hqplus-s51-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "4aa4e7e9aeff184d6cfe245060aba81d5fe2b593ec4d36b01e862fcdccefd0b3"
+  },
+  {
+    "seed": 52,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "3004d831e10aac243ac7300b4fdd562f69775e14139c41ede2f895cdf1df7575",
+    "score_filename": "ar-hqplus-s52-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "9728868a1f4da8cd236f6772e2a7a0465e4135f2666f68051d74f1b1c428b825"
+  },
+  {
+    "seed": 53,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "78edcde7824b35eda192a8b836b47da205f14f8388e0bbdbad064e9568f5ee98",
+    "score_filename": "ar-hqplus-s53-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "fe43e1b15aa05c2fb0cdefe1c1a99d6beadf9f7702850ae1d61f7d7be7b26cef"
+  },
+  {
+    "seed": 54,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "368361ec72fb5dddebd0f8169a5caf331c4d499a85d23ed20a09757e8ad51e84",
+    "score_filename": "ar-hqplus-s54-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "95fe990cad5834ecfa01f6e0e7e40f76d5bec002d4f53cf7fbaccd4662c457ec"
+  },
+  {
+    "seed": 55,
+    "model": "claude-haiku-5-5",
+    "backend": "anthropic",
+    "input_sha256": "1bc8c92ee4ce0ed9bbba0db2737beb1f7290735e24b7e977e4d65751cffda798",
+    "score_filename": "ar-hqplus-s55-new.scores.jsonl",
+    "status": "missing",
+    "score_sha256": "08aa55dbd1ff5408de96f92a65edb3918074bfefc51a937516ac0fa6711aa38b"
+  }
+]
