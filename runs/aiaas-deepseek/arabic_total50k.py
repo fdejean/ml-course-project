@@ -180,7 +180,25 @@ def main():
     (OUT/'summary.json').write_text(json.dumps(dict(**metadata,completed=100000,wall_seconds=time.monotonic()-start),indent=2)+'\n')
     print('DONE Arabic unsafe=50000 safe=50000 reflections=100000',flush=True)
 
+def restore_checkpoint(source):
+    import shutil
+    prior = source/'runs/aiaas-deepseek/arabic-total50k'
+    OUT.mkdir(parents=True,exist_ok=True)
+    for name in ('deepseek-scores.jsonl','sources.jsonl','pending.jsonl','selected.jsonl','reflections.jsonl','failures.jsonl'):
+        dest=OUT/name
+        if not dest.exists() and (prior/name).exists():
+            shutil.copyfile(prior/name,dest)
+    for dest in (translation.OUTPUT,translation.METADATA):
+        if not dest.exists() and (source/dest).exists():
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source/dest,dest)
+
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume-from',type=Path)
+    args=parser.parse_args()
+    if args.resume_from: restore_checkpoint(args.resume_from)
     try: main()
     except Exception as exc:
         print(f'STOP {type(exc).__name__}; diagnostics suppressed to protect provider secrets',flush=True)

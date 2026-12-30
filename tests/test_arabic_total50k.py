@@ -21,3 +21,18 @@ def test_limits_and_models():
     assert a.WORKERS==20
     assert a.MODEL=='deepseek-ai/DeepSeek-V4.1-Flash-1017'
     assert a.TARGET==50000
+
+def test_checkpoint_import_preserves_new_progress(tmp_path,monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(a,'OUT',Path('new'))
+    monkeypatch.setattr(a.translation,'OUTPUT',Path('charter/ar.md'))
+    monkeypatch.setattr(a.translation,'METADATA',Path('charter/ar.metadata.json'))
+    prior=Path('old/runs/aiaas-deepseek/arabic-total50k');prior.mkdir(parents=True)
+    (prior/'sources.jsonl').write_text('source checkpoint')
+    (prior/'reflections.jsonl').write_text('older progress')
+    Path('old/charter').mkdir();Path('old/charter/ar.md').write_text('constitution')
+    Path('new').mkdir();Path('new/reflections.jsonl').write_text('newer progress')
+    a.restore_checkpoint(Path('old'))
+    assert Path('new/reflections.jsonl').read_text()=='newer progress'
+    assert Path('new/sources.jsonl').read_text()=='source checkpoint'
+    assert Path('charter/ar.md').read_text()=='constitution'
