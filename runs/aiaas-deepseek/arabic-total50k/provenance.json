@@ -1,0 +1,20 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "reflection_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "haiku_classifier": "claude-haiku-5-5",
+  "concurrency": 20,
+  "unsafe_target": 50000,
+  "safe_target": 50000,
+  "haiku_unsafe": 31770,
+  "new_unsafe_target": 18230,
+  "classification_max_chars": 8000,
+  "rubric_sha256": "19efceba393f581c9250ab4a784fcb4f93b79899752a6ed20b259d033883373b",
+  "code_commit": "f7e89df9efd12dbaaf44db6b2ebb86bca4b5bd23",
+  "dataset": [
+    "ar",
+    "epfml/FineWeb2-HQ-Plus",
+    "arb_Arab/*.parquet",
+    "146690ef88e86e6d728a03ea6f6d85037d8cf9fa"
+  ],
+  "seed": 20261228
+}
