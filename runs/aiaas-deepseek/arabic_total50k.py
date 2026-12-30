@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from diagnose_arabic_failures import category
+from shared_retry import SharedRetry
 import annotate as recipe
 import annotate_fr_flagged as helpers
 import translate_arabic_charter as translation
@@ -83,6 +84,7 @@ def main():
             selected[i]=r
     recipe.load_key()
     client=OpenAI(base_url=recipe.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=180)
+    client.chat.completions.create=SharedRetry(client.chat.completions.create)
     tokenizer=Tokenizer.from_file(hf_hub_download(helpers.MODEL_REPO,filename='tokenizer.json',revision=helpers.MODEL_REV))
     system=charter_body(PROMPT.read_text())+'\n\n'+output_rules({'ar'})
     start=time.monotonic()
