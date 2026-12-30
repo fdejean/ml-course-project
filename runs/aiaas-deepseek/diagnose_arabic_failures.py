@@ -13,7 +13,8 @@ OUT=Path('runs/aiaas-deepseek/arabic-diagnostics')
 
 def category(reason):
     if reason=='teacher_refusal': return 'teacher_refusal'
-    if reason.startswith('parse:'): return 'invalid_json_or_citation'
+    if reason.startswith('parse: Unknown constitution article:'): return 'invalid_constitution_citation'
+    if reason.startswith('parse:'): return 'invalid_json_or_structure'
     prefix=reason.split(':',1)[0]
     if prefix.isdigit() and len(prefix)==3: return 'http_'+prefix
     if prefix in ('APITimeoutError','APIConnectionError'): return prefix
