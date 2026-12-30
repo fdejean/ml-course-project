@@ -1,0 +1,10 @@
+{
+  "total": 100000,
+  "counts": {
+    "(False, 'claude-haiku-5-5')": 50000,
+    "(True, 'claude-haiku-5-5')": 31770,
+    "(True, 'deepseek-ai/DeepSeek-V4.1-Flash-1017')": 18230
+  },
+  "articles": 35,
+  "validated": true
+}
