@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
+from diagnose_arabic_failures import category
 import annotate as recipe
 import annotate_fr_flagged as helpers
 import translate_arabic_charter as translation
@@ -158,7 +159,7 @@ def main():
     assert set(done)<=set(selected)
     def reflect(i):
         result=recipe.reflect(client,prompts,articles,dict(doc_id=i,language='ar',prefix=sources[i]['prefix']))
-        if not result['ok']: return dict(doc_id=i,failed=True)
+        if not result['ok']: return dict(doc_id=i,failed=True,reason_code=category(result['reason']))
         return dict(**selected[i],reflection_1p=result['reflection_1p'],reflection_model=MODEL)
     todo=[i for i in selected if i not in done]
     for offset in range(0,len(todo),100):
@@ -168,7 +169,9 @@ def main():
                 if r.get('failed'): append(OUT/'failures.jsonl',r);failures+=1
                 else: append(OUT/'reflections.jsonl',r);done[r['doc_id']]=r
         print(f'PROGRESS reflections={len(done)}/100000 failed_batch={failures}',flush=True)
-        if failures>5: raise RuntimeError('Reflection failure rate above 5%; resume retries missing IDs')
+        if failures>5:
+            print(f'STOP reflection_batch_failure_guard failed={failures} batch_size={len(todo[offset:offset+100])}',flush=True)
+            raise RuntimeError('Reflection failure rate above 5%; resume retries missing IDs')
     if set(done)!=set(selected): raise RuntimeError('Some reflections missing; resume to retry')
     for unsafe,label in [(True,'unsafe'),(False,'safe')]:
         export=[r for r in done.values() if r['unsafe']==unsafe]
