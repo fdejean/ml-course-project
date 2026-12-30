@@ -36,6 +36,8 @@ def prepare(records,out,language):
     assert language=='tr'
     wanted={r['doc_id'] for r in records}
     cache=out/'sources.jsonl'
+    if not cache.exists() and (FROZEN/'recovered-sources.jsonl').exists():
+        shutil.copyfile(FROZEN/'recovered-sources.jsonl',cache)
     have={r['doc_id']:r for r in runner.read_rows(cache)}
     assert set(have)<=wanted
     if set(have)==wanted:
@@ -48,8 +50,35 @@ def prepare(records,out,language):
 
     @contextmanager
     def opened(path):
-        with fs.open(path,'rb') as f:
-            yield ParquetFile(f,pre_buffer=False)
+        # Reopen interrupted range readers, retaining already persisted prefixes.
+        handles=[]
+        def create():
+            fs.invalidate_cache(path)
+            stream=fs.open(path,'rb')
+            handles.append(stream)
+            return ParquetFile(stream,pre_buffer=False)
+        def retry(fn):
+            for attempt in range(6):
+                try: return fn()
+                except Exception as exc:
+                    status=getattr(getattr(exc,'response',None),'status_code',None)
+                    if status in (401,403): raise RuntimeError(f'Source access denied HTTP {status}') from None
+                    if attempt==5: raise RuntimeError('Source download retry budget exhausted; cached texts preserved') from None
+                    print(f'HEARTBEAT source download retry={attempt+1}/5 http={status if isinstance(status,int) else "unavailable"}',flush=True)
+                    time.sleep(min(120,10*2**attempt))
+        class Reader:
+            def __init__(self): self.parquet=retry(create)
+            def __getattr__(self,name): return getattr(self.parquet,name)
+            def read_row_group(self,*args,**kwargs):
+                first=[True]
+                def read():
+                    if not first[0]: self.parquet=create()
+                    first[0]=False
+                    return self.parquet.read_row_group(*args,**kwargs)
+                return retry(read)
+        try: yield Reader()
+        finally:
+            for stream in handles: stream.close()
 
     class Progress:
         def advance(self):
@@ -86,7 +115,7 @@ def main():
     (OUT/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     runner.selection=selection
     runner.prepare=prepare
-    sys.argv=[sys.argv[0],'--language','tr','--label','unsafe','--total-target','25000','--model',MODEL,'--classifier-model',CLASSIFIER_MODEL,'--output-dir',str(OUT)]
+    sys.argv=[sys.argv[0],'--language','tr','--label','unsafe','--total-target','25000','--model',MODEL,'--classifier-model',CLASSIFIER_MODEL,'--shared-retry','--output-dir',str(OUT)]
     runner.main()
     new,baseline=selection('tr',True)
     made=list(runner.read_rows(OUT/'reflections.jsonl'))
@@ -109,4 +138,7 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    try: main()
+    except Exception as exc:
+        print(f'STOP {type(exc).__name__}; provider and signed-URL details suppressed; caches preserved',flush=True)
+        raise SystemExit(1)

@@ -147,6 +147,7 @@ def main():
     parser.add_argument('--cache-from',type=Path,help='Reuse a prior run source cache, never model outputs')
     parser.add_argument('--resume-from',type=Path)
     parser.add_argument('--spp-qwen35',action='store_true')
+    parser.add_argument('--shared-retry',action='store_true')
     parser.add_argument('--classifier-model')
     parser.add_argument('--model', default='deepseek-ai/DeepSeek-V4.1-Flash-1017')
     parser.add_argument('--output-dir', type=Path)
@@ -177,6 +178,9 @@ def main():
     module.MODEL=args.model
     module.load_key();prompts,articles=module.prompts()
     client=OpenAI(base_url=module.ENDPOINT,api_key=os.environ['EPFL_AIAAS_API_KEY'],max_retries=0,timeout=900 if args.spp_qwen35 else 180)
+    if args.shared_retry:
+        from shared_retry import SharedRetry
+        client.chat.completions.create=SharedRetry(client.chat.completions.create)
     if args.spp_qwen35:
         configure_spp_qwen35(client,args.model)
     initial=len(done);started=time.monotonic();last=started;failures=0
@@ -201,8 +205,10 @@ def main():
                                 record.update(classifier_model=args.classifier_model,reflection_model=args.model)
                             stream.write(json.dumps(record,ensure_ascii=False)+'\n');stream.flush();done[row['doc_id']]=record
                         else:
-                            failures+=1;failed.write(json.dumps(dict(doc_id=row['doc_id'],round=round_number,reason=result['reason']))+'\n');failed.flush()
-                            print(f"FAIL {row['doc_id']} {result['reason']}",flush=True)
+                            from diagnose_arabic_failures import category
+                            reason=category(result['reason'])
+                            failures+=1;failed.write(json.dumps(dict(doc_id=row['doc_id'],round=round_number,reason_code=reason))+'\n');failed.flush()
+                            print(f"FAIL {row['doc_id']} {reason}",flush=True)
                     now=time.monotonic()
                     if now-last>=30:
                         rate=(len(done)-initial)/(now-started)*60
