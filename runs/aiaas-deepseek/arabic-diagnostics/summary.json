@@ -1,0 +1,10 @@
+{
+  "documents": 7,
+  "success": 7,
+  "reason_counts": {
+    "ok": 7
+  },
+  "attempts": 7,
+  "length_limited": 0,
+  "http_statuses": {}
+}

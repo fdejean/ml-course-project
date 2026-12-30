@@ -1,0 +1,79 @@
+[
+  {
+    "doc_id": "ar:<urn:uuid:7b1efd42-18c4-4098-b221-c324ff2e76c7>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 1148
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:8840c011-cf96-430c-8691-e0939d9a66ab>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 684
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:741a6cf1-7dde-43d4-b5b6-4ec998167574>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 1243
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:ab87ae51-f561-44df-a078-981ec551e708>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 1427
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:1abcee3a-409c-4731-83f9-1f1761281f92>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 1486
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:b8b72a8a-85a5-4796-a4f1-31ec824d2e9d>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 898
+      }
+    ]
+  },
+  {
+    "doc_id": "ar:<urn:uuid:44965fe1-0d17-48e1-a503-afd9296654dc>",
+    "ok": true,
+    "reason_code": "ok",
+    "attempts": [
+      {
+        "finish_reason": "stop",
+        "completion_tokens": 956
+      }
+    ]
+  }
+]
