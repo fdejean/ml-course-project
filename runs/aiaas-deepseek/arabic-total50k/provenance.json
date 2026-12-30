@@ -9,7 +9,7 @@
   "new_unsafe_target": 18230,
   "classification_max_chars": 8000,
   "rubric_sha256": "19efceba393f581c9250ab4a784fcb4f93b79899752a6ed20b259d033883373b",
-  "code_commit": "7e8205c5ac756218a746daa1080ed44fc299bc5b",
+  "code_commit": "0b6c462d6dcc830392246141bc7aaeed9a93c117",
   "dataset": [
     "ar",
     "epfml/FineWeb2-HQ-Plus",
