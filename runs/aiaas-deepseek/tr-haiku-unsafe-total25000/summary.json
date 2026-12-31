@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "spp_qwen35_profile": false,
+  "language": "tr",
+  "label": "unsafe",
+  "baseline": 13828,
+  "new": 11172,
+  "total": 25000,
+  "failed_attempts": 0,
+  "classifier_model": "claude-haiku-5-5",
+  "reflection_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "matched_safe": 25000,
+  "classification_requests": 0
+}

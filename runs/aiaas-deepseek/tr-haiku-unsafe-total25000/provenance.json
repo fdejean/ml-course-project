@@ -1,0 +1,17 @@
+{
+  "upstream_repository": "HampSwe/ml-course-project",
+  "upstream_branch": "unsafe-scoring-tr-ar",
+  "upstream_commit": "2b6cfd3b71e500d1b658ae55e5772048d768a30d",
+  "classifier_model": "claude-haiku-5-5",
+  "reflection_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "total_unsafe": 25000,
+  "existing_unsafe": 13828,
+  "new_unsafe": 11172,
+  "total_safe": 25000,
+  "unsafe_list_sha256": "e7e243106d1f159561cf42b0f1049cd3e20896795bf47fc8be8dd296484b89fd",
+  "classification_performed_here": false,
+  "full_scores_lfs_download": "Blocked by fine-grained GitHub token; relying on upstream published unsafe ID selection and Haiku metadata, not claiming per-score validation",
+  "scores_lfs_oid": "a5a899b1d8f8765358e05d19243ef78fb86d9c157578bb8e77024d83a622797c",
+  "withdrawn_deepseek_outputs_reused": false,
+  "overlap_with_withdrawn_deepseek_classified_ids": []
+}
